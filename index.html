@@ -2559,8 +2559,19 @@ html, body {
   "use strict";
 
   const PAGE_SIZE = 60;
-  const SHADOW_GRID_SIZE = 192;
-  const DEM_ZOOM = 11;
+  const SUN_MAX_DIST_M = 13500;
+  const EARTH_CURV_REFR = 6.828e-8; // 0.87 / (2 * 6371000)
+  const ROME_TZ = "Europe/Rome";
+  const ROME_FMT = new Intl.DateTimeFormat("en-GB", {
+    timeZone: ROME_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
   const MACHERIO_ORIGIN = "Macherio,MB,Italy";
   const IS_LOCAL_PDF_SERVER =
     window.location.protocol.startsWith("http") &&
@@ -2606,8 +2617,31 @@ html, body {
   };
 
   function getTodayIso() {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const parts = ROME_FMT.formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t)?.value || "01";
+    return `${get("year")}-${get("month")}-${get("day")}`;
+  }
+
+  function getRomeOffsetMinutes(utcMs) {
+    const parts = ROME_FMT.formatToParts(new Date(utcMs));
+    const get = (t) => Number(parts.find((p) => p.type === t)?.value || 0);
+    let hh = get("hour");
+    if (hh === 24) hh = 0;
+    const asUtc = Date.UTC(get("year"), get("month") - 1, get("day"), hh, get("minute"), get("second"));
+    return Math.round((asUtc - utcMs) / 60000);
+  }
+
+  function makeRomeDate(dateStr, mins) {
+    const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return new Date();
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const hh = Math.floor(mins / 60);
+    const mm = Math.floor(mins % 60);
+    const approxUtc = Date.UTC(y, mo - 1, d, hh, mm, 0);
+    const off1 = getRomeOffsetMinutes(approxUtc);
+    const candidate = approxUtc - off1 * 60000;
+    const off2 = getRomeOffsetMinutes(candidate);
+    return new Date(approxUtc - off2 * 60000);
   }
 
   function minsToTimeStr(mins) {
@@ -2846,14 +2880,13 @@ html, body {
     const lon = ((bounds[0] + bounds[2]) / 2).toFixed(5);
     const span = Math.max(bounds[2] - bounds[0], bounds[3] - bounds[1], 0.01);
     const zoom = Math.max(9.5, Math.min(14.0, Math.round((Math.log2(0.8 / span) + 9.5) * 2) / 2));
-    const timeStr = minsToTimeStr(mins);
-    const parsed = new Date(`${dateStr}T${timeStr}:00`).getTime();
+    const parsed = makeRomeDate(dateStr, mins).getTime();
     const ts = Number.isFinite(parsed) ? parsed : Date.now();
     return `https://shademap.app/@${lat},${lon},${zoom}z,${ts}t,0b,45p,0m`;
   }
 
   /* =========================================================
-     ASTRONOMICAL SOLAR POSITION + LIGHTWEIGHT DEM SUN %
+     ASTRONOMICAL SOLAR POSITION + DEM RAY-MARCH & FOREST CANOPY
      ========================================================= */
   const RAD = Math.PI / 180;
   const DAY_MS = 86400000;
@@ -2893,34 +2926,73 @@ html, body {
     };
   }
 
-  function makeLocalDate(dateStr, mins) {
-    const hh = Math.floor(mins / 60);
-    const mm = Math.floor(mins % 60);
-    return new Date(`${dateStr}T${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:00`);
-  }
-
   function getSunDayRange(dateStr, lat, lon) {
+    // Apparent upper-limb sunrise/sunset (-0.833 deg accounts for refraction + solar radius)
+    const thr = -0.833;
     let sunriseMin = null;
     let sunsetMin = null;
-    let prevAlt = -999;
-    for (let m = 240; m <= 1380; m += 5) {
-      const pos = getSunPosition(makeLocalDate(dateStr, m), lat, lon);
-      if (prevAlt <= 0 && pos.altitudeDeg > 0 && sunriseMin === null) sunriseMin = m;
-      if (prevAlt > 0 && pos.altitudeDeg <= 0 && sunriseMin !== null && sunsetMin === null) sunsetMin = m;
-      prevAlt = pos.altitudeDeg;
+    let prevAlt = null;
+    for (let m = 240; m <= 1380; m += 2) {
+      const alt = getSunPosition(makeRomeDate(dateStr, m), lat, lon).altitudeDeg;
+      if (prevAlt !== null) {
+        if (prevAlt <= thr && alt > thr && sunriseMin === null) {
+          sunriseMin = (m - 2) + (2 * (thr - prevAlt)) / (alt - prevAlt);
+        }
+        if (prevAlt > thr && alt <= thr && sunriseMin !== null && sunsetMin === null) {
+          sunsetMin = (m - 2) + (2 * (thr - prevAlt)) / (alt - prevAlt);
+        }
+      }
+      prevAlt = alt;
     }
     return { sunriseMin: sunriseMin ?? 460, sunsetMin: sunsetMin ?? 1020 };
   }
 
-  function lonToTileX(lon, z) { return ((lon + 180) / 360) * Math.pow(2, z); }
-  function latToTileY(lat, z) {
-    const rad = (lat * Math.PI) / 180;
-    return ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * Math.pow(2, z);
+  function dayOfYear(dateStr) {
+    const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return 172;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const utcNow = Date.UTC(y, mo - 1, d);
+    const utcStart = Date.UTC(y, 0, 0);
+    return Math.round((utcNow - utcStart) / DAY_MS);
   }
-  function tileXToLon(x, z) { return (x / Math.pow(2, z)) * 360 - 180; }
-  function tileYToLat(y, z) {
-    const n = Math.PI - (2 * Math.PI * y) / Math.pow(2, z);
-    return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+
+  function canopySunFactor(dateStr, eleM) {
+    const doy = dayOfYear(dateStr);
+    let leaf = 0.0;
+    if (doy <= 84 || doy >= 326) {
+      leaf = 0.0;
+    } else if (doy < 141) {
+      const t = (doy - 84.0) / (140.0 - 84.0);
+      leaf = 0.5 - 0.5 * Math.cos(Math.PI * t);
+    } else if (doy <= 268) {
+      leaf = 1.0;
+    } else {
+      const t = (doy - 268.0) / (325.0 - 268.0);
+      leaf = 0.5 + 0.5 * Math.cos(Math.PI * t);
+    }
+
+    let tWinter;
+    if (eleM <= 1150.0) {
+      tWinter = 0.65;
+    } else if (eleM < 1300.0) {
+      tWinter = 0.65 + (0.45 - 0.65) * ((eleM - 1150.0) / 150.0);
+    } else if (eleM <= 1800.0) {
+      tWinter = 0.45;
+    } else if (eleM < 1900.0) {
+      tWinter = 0.45 + (0.65 - 0.45) * ((eleM - 1800.0) / 100.0);
+    } else {
+      tWinter = 0.65;
+    }
+    const tSummer = 0.15;
+    return tWinter + (tSummer - tWinter) * leaf;
+  }
+
+  function lonToGlobalPx(lon, z) {
+    return ((lon + 180.0) / 360.0) * Math.pow(2, z) * 256.0;
+  }
+  function latToGlobalPx(lat, z) {
+    const r = lat * RAD;
+    return ((1.0 - Math.log(Math.tan(r) + 1.0 / Math.cos(r)) / Math.PI) / 2.0) * Math.pow(2, z) * 256.0;
   }
 
   async function fetchTerrariumTile(z, x, y) {
@@ -2950,126 +3022,161 @@ html, body {
     try { return await p; } catch (e) { state.demTileCache.delete(key); throw e; }
   }
 
-  async function fetchDemGridForBounds(bounds) {
-    const padLon = 0.055;
-    const padLat = 0.04;
-    let x0 = Math.floor(lonToTileX(bounds[0] - padLon, DEM_ZOOM));
-    let x1 = Math.floor(lonToTileX(bounds[2] + padLon, DEM_ZOOM));
-    let y0 = Math.floor(latToTileY(bounds[3] + padLat, DEM_ZOOM));
-    let y1 = Math.floor(latToTileY(bounds[1] - padLat, DEM_ZOOM));
-    const cx = Math.floor(lonToTileX((bounds[0] + bounds[2]) / 2, DEM_ZOOM));
-    const cy = Math.floor(latToTileY((bounds[1] + bounds[3]) / 2, DEM_ZOOM));
-    if (x1 - x0 > 2) { x0 = cx - 1; x1 = cx + 1; }
-    if (y1 - y0 > 2) { y0 = cy - 1; y1 = cy + 1; }
+  function resampleTrackForSun(detail) {
+    if (detail._sunSamples) return detail._sunSamples;
+    const track = detail.track || [];
+    const n = track.length;
+    if (n === 0) return [];
+    const woodMask = detail.wood_mask || "";
+    const cumM = new Float64Array(n);
+    for (let i = 1; i < n; i++) {
+      cumM[i] = cumM[i - 1] + haversineKm(track[i - 1][0], track[i - 1][1], track[i][0], track[i][1]) * 1000.0;
+    }
+    const totalM = cumM[n - 1];
+    const stepM = Math.max(50.0, totalM / 60.0);
+    const out = [{ lon: track[0][0], lat: track[0][1], ele: track[0][2] || 0, inWood: woodMask[0] === "1" }];
+    let nextD = stepM;
+    for (let i = 1; i < n; i++) {
+      if (cumM[i] >= nextD || i === n - 1) {
+        out.push({ lon: track[i][0], lat: track[i][1], ele: track[i][2] || 0, inWood: woodMask[i] === "1" });
+        while (nextD <= cumM[i]) nextD += stepM;
+      }
+    }
+    detail._sunSamples = out;
+    return out;
+  }
+
+  function computeDemTileBox(samples, z) {
+    let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+    for (const s of samples) {
+      if (s.lon < minLon) minLon = s.lon;
+      if (s.lon > maxLon) maxLon = s.lon;
+      if (s.lat < minLat) minLat = s.lat;
+      if (s.lat > maxLat) maxLat = s.lat;
+    }
+    const midLatRad = ((minLat + maxLat) / 2.0) * RAD;
+    const padLon = SUN_MAX_DIST_M / (111320.0 * Math.cos(midLatRad));
+    const padS = SUN_MAX_DIST_M / 110540.0;
+    const padN = 5000.0 / 110540.0;
+    const x0 = Math.floor(lonToGlobalPx(minLon - padLon, z) / 256.0);
+    const x1 = Math.floor(lonToGlobalPx(maxLon + padLon, z) / 256.0);
+    const y0 = Math.floor(latToGlobalPx(maxLat + padN, z) / 256.0);
+    const y1 = Math.floor(latToGlobalPx(minLat - padS, z) / 256.0);
+    return { x0, x1, y0, y1, count: (x1 - x0 + 1) * (y1 - y0 + 1) };
+  }
+
+  async function fetchDemTilesForSamples(samples) {
+    let z = 12;
+    let box = computeDemTileBox(samples, z);
+    if (box.count > 25) {
+      z = 11;
+      box = computeDemTileBox(samples, z);
+      if (box.count > 36) {
+        z = 10;
+        box = computeDemTileBox(samples, z);
+      }
+    }
 
     const jobs = [];
-    for (let ty = y0; ty <= y1; ty++) {
-      for (let tx = x0; tx <= x1; tx++) {
-        jobs.push(fetchTerrariumTile(DEM_ZOOM, tx, ty).then((elev) => ({ tx, ty, elev })));
+    for (let ty = box.y0; ty <= box.y1; ty++) {
+      for (let tx = box.x0; tx <= box.x1; tx++) {
+        jobs.push(
+          fetchTerrariumTile(z, tx, ty)
+            .then((elev) => ({ tx, ty, elev }))
+            .catch(() => ({ tx, ty, elev: null }))
+        );
       }
     }
     const results = await Promise.all(jobs);
-    const tileMap = new Map(results.map((r) => [`${r.tx},${r.ty}`, r.elev]));
-
-    const S = SHADOW_GRID_SIZE;
-    const srcW = (x1 - x0 + 1) * 256;
-    const srcH = (y1 - y0 + 1) * 256;
-    const elev = new Float32Array(S * S);
-    for (let gy = 0; gy < S; gy++) {
-      const sy = Math.min(srcH - 1, Math.floor((gy / S) * srcH));
-      const ty = y0 + Math.floor(sy / 256);
-      const py = sy % 256;
-      for (let gx = 0; gx < S; gx++) {
-        const sx = Math.min(srcW - 1, Math.floor((gx / S) * srcW));
-        const tx = x0 + Math.floor(sx / 256);
-        const px = sx % 256;
-        const t = tileMap.get(`${tx},${ty}`);
-        elev[gy * S + gx] = t ? t[py * 256 + px] : 0;
+    const tileMap = new Map();
+    let loadedCount = 0;
+    for (const r of results) {
+      if (r.elev) {
+        tileMap.set(`${r.tx},${r.ty}`, r.elev);
+        loadedCount++;
       }
     }
-
-    const west = tileXToLon(x0, DEM_ZOOM);
-    const east = tileXToLon(x1 + 1, DEM_ZOOM);
-    const north = tileYToLat(y0, DEM_ZOOM);
-    const south = tileYToLat(y1 + 1, DEM_ZOOM);
-    const midLatRad = (((north + south) / 2) * Math.PI) / 180;
-    const mPerPxX = ((east - west) * 111320 * Math.cos(midLatRad)) / S;
-    const mPerPxY = ((north - south) * 110540) / S;
-
-    const dzdx = new Float32Array(S * S);
-    const dzdy = new Float32Array(S * S);
-    for (let y = 0; y < S; y++) {
-      const yU = Math.max(0, y - 1);
-      const yD = Math.min(S - 1, y + 1);
-      for (let x = 0; x < S; x++) {
-        const xL = Math.max(0, x - 1);
-        const xR = Math.min(S - 1, x + 1);
-        dzdx[y * S + x] = (elev[y * S + xR] - elev[y * S + xL]) / (2 * mPerPxX);
-        dzdy[y * S + x] = (elev[yU * S + x] - elev[yD * S + x]) / (2 * mPerPxY);
-      }
-    }
-
-    return { size: S, elev, dzdx, dzdy, west, east, north, south, mPerPxX, mPerPxY };
+    if (loadedCount === 0) throw new Error("No DEM tiles loaded");
+    return { z, tileMap };
   }
 
-  const RAY_STEPS = [1, 2, 3, 4.5, 6.5, 9, 12, 16, 21, 27, 34, 42, 52, 62];
-
-  function computeShadowFactorAt(grid, gx, gy, sunDirX, sunDirY, tanAlt, meterPerStep) {
-    const S = grid.size;
-    const x0 = Math.max(0, Math.min(S - 1, gx));
-    const y0 = Math.max(0, Math.min(S - 1, gy));
-    const idx = Math.round(y0) * S + Math.round(x0);
-    const h0 = grid.elev[idx];
-
-    const cosAlt = 1 / Math.sqrt(1 + tanAlt * tanAlt);
-    const sinAlt = tanAlt * cosAlt;
-    const gdx = grid.dzdx[idx];
-    const gdy = grid.dzdy[idx];
-    const nLen = Math.sqrt(gdx * gdx + gdy * gdy + 1);
-    const ndotl = (-gdx * sunDirX * cosAlt - gdy * (-sunDirY) * cosAlt + sinAlt) / nLen;
-    if (ndotl <= -0.04) return 0;
-
-    let maxBlock = 0;
-    for (let k = 0; k < RAY_STEPS.length; k++) {
-      const distPx = RAY_STEPS[k];
-      const rx = Math.round(x0 + sunDirX * distPx);
-      const ry = Math.round(y0 + sunDirY * distPx);
-      if (rx < 0 || rx >= S || ry < 0 || ry >= S) break;
-      const diff = grid.elev[ry * S + rx] - (h0 + tanAlt * (distPx * meterPerStep));
-      if (diff > 0) {
-        const soft = Math.min(1, diff / (14 + distPx * 0.8));
-        if (soft > maxBlock) maxBlock = soft;
-        if (maxBlock >= 0.99) return 0;
-      }
-    }
-    return (1 - maxBlock) * Math.max(0, Math.min(1, (ndotl + 0.04) / 0.25));
+  function elevAtGlobalPx(demCtx, px, py) {
+    const x0 = Math.floor(px - 0.5);
+    const y0 = Math.floor(py - 0.5);
+    const fx = px - 0.5 - x0;
+    const fy = py - 0.5 - y0;
+    const t00 = demCtx.tileMap.get(`${Math.floor(x0 / 256)},${Math.floor(y0 / 256)}`);
+    if (!t00) return null;
+    const t10 = demCtx.tileMap.get(`${Math.floor((x0 + 1) / 256)},${Math.floor(y0 / 256)}`);
+    if (!t10) return null;
+    const t01 = demCtx.tileMap.get(`${Math.floor(x0 / 256)},${Math.floor((y0 + 1) / 256)}`);
+    if (!t01) return null;
+    const t11 = demCtx.tileMap.get(`${Math.floor((x0 + 1) / 256)},${Math.floor((y0 + 1) / 256)}`);
+    if (!t11) return null;
+    const r0 = (y0 & 255) * 256;
+    const r1 = ((y0 + 1) & 255) * 256;
+    const c0 = x0 & 255;
+    const c1 = (x0 + 1) & 255;
+    return (
+      t00[r0 + c0] * (1 - fx) * (1 - fy) +
+      t10[r0 + c1] * fx * (1 - fy) +
+      t01[r1 + c0] * (1 - fx) * fy +
+      t11[r1 + c1] * fx * fy
+    );
   }
 
-  function estimateTrailSunPct(detail, grid, dateStr, mins) {
+  function isPointTerrainLit(demCtx, lon, lat, azRad, altRad) {
+    if (altRad <= -0.0043633) return false;
+    const z = demCtx.z;
+    const px = lonToGlobalPx(lon, z);
+    const py = latToGlobalPx(lat, z);
+    const mpp = (40075016.686 * Math.cos(lat * RAD)) / (256.0 * Math.pow(2, z));
+    let h0 = elevAtGlobalPx(demCtx, px, py);
+    if (h0 === null) return null;
+    h0 += 2.0;
+    const dx = Math.sin(azRad);
+    const dy = -Math.cos(azRad);
+    const tanAlt = Math.tan(altRad);
+    const maxS = SUN_MAX_DIST_M / mpp;
+    let s = 0.9;
+    while (s <= maxS) {
+      const e = elevAtGlobalPx(demCtx, px + dx * s, py + dy * s);
+      if (e === null) break;
+      const dist = s * mpp;
+      if (e > h0 + dist * tanAlt - dist * dist * EARTH_CURV_REFR) return false;
+      s += s < 20.0 ? 0.9 : (s < 120.0 ? 2.4 : 4.8);
+    }
+    return true;
+  }
+
+  function estimateTrailSunPct(detail, demCtx, dateStr, mins) {
     const lat = (detail.bounds[1] + detail.bounds[3]) / 2;
     const lon = (detail.bounds[0] + detail.bounds[2]) / 2;
-    const sunPos = getSunPosition(makeLocalDate(dateStr, mins), lat, lon);
-    if (sunPos.altitudeRad <= 0.008) return { pct: 0, isNight: true };
+    const sunPos = getSunPosition(makeRomeDate(dateStr, mins), lat, lon);
+    if (sunPos.altitudeDeg <= -0.25) return { pct: 0, terrainPct: 0, isNight: true };
 
-    const sunDirX = Math.sin(sunPos.azimuthRad);
-    const sunDirY = -Math.cos(sunPos.azimuthRad);
-    const tanAlt = Math.tan(sunPos.altitudeRad);
-    const meterPerStep = Math.hypot(sunDirX * grid.mPerPxX, sunDirY * grid.mPerPxY);
-    const track = detail.track || [];
-    if (track.length === 0) return { pct: 0, isNight: false };
+    const samples = resampleTrackForSun(detail);
+    if (samples.length === 0) return { pct: 0, terrainPct: 0, isNight: false };
 
-    const stride = Math.max(1, Math.floor(track.length / 45));
-    let lit = 0;
+    let cSum = 0;
+    let tSum = 0;
     let total = 0;
-    const S = grid.size;
-    for (let i = 0; i < track.length; i += stride) {
-      const [tlon, tlat] = track[i];
-      const gx = ((tlon - grid.west) / (grid.east - grid.west)) * (S - 1);
-      const gy = ((grid.north - tlat) / (grid.north - grid.south)) * (S - 1);
-      if (computeShadowFactorAt(grid, gx, gy, sunDirX, sunDirY, tanAlt, meterPerStep) >= 0.42) lit++;
+    for (let i = 0; i < samples.length; i++) {
+      const sp = samples[i];
+      const lit = isPointTerrainLit(demCtx, sp.lon, sp.lat, sunPos.azimuthRad, sunPos.altitudeRad);
+      if (lit === null) continue;
       total++;
+      if (lit) {
+        tSum += 1;
+        cSum += sp.inWood ? canopySunFactor(dateStr, sp.ele) : 1;
+      }
     }
-    return { pct: total > 0 ? Math.round((lit / total) * 100) : 0, isNight: false };
+    if (total === 0) return { pct: 0, terrainPct: 0, isNight: false };
+    return {
+      pct: Math.round((cSum / total) * 100),
+      terrainPct: Math.round((tSum / total) * 100),
+      isNight: false,
+    };
   }
 
   async function updateHikeSunEstimate(hike) {
@@ -3081,19 +3188,33 @@ html, body {
     const lat = (hike.bounds[1] + hike.bounds[3]) / 2;
     const lon = (hike.bounds[0] + hike.bounds[2]) / 2;
     const range = getSunDayRange(state.sunDateStr, lat, lon);
+    const woodPct = Number.isFinite(hike.wood_pct) ? hike.wood_pct : 0;
     if (els.detailSunDaylight) {
-      els.detailSunDaylight.textContent = `Alba ${minsToTimeStr(range.sunriseMin)} · Tramonto ${minsToTimeStr(range.sunsetMin)}`;
+      const woodNote = woodPct >= 5 ? ` · Bosco ~${woodPct}%` : "";
+      els.detailSunDaylight.textContent = `Alba ${minsToTimeStr(range.sunriseMin)} · Tramonto ${minsToTimeStr(range.sunsetMin)}${woodNote}`;
+      els.detailSunDaylight.title =
+        "Stima calcolata su modello del terreno (~27 m DEM, raggio 13,5 km) e copertura boschiva OSM stagionale. Alba e tramonto sono riferiti all'orizzonte astronomico (ora italiana Europe/Rome).";
     }
     if (els.detailSunPill) els.detailSunPill.textContent = "Calcolo…";
 
+    const samples = resampleTrackForSun(hike);
+    if (samples.length === 0) {
+      if (els.detailSunPill) els.detailSunPill.textContent = "N/D";
+      if (els.detailSunSlots) els.detailSunSlots.innerHTML = "";
+      return;
+    }
+
     const token = ++state.sunCalcToken;
     try {
-      const grid = await fetchDemGridForBounds(hike.bounds);
+      const demCtx = await fetchDemTilesForSamples(samples);
       if (token !== state.sunCalcToken || state.selectedId !== hike.id) return;
 
-      const cur = estimateTrailSunPct(hike, grid, state.sunDateStr, state.sunMinutes);
+      const cur = estimateTrailSunPct(hike, demCtx, state.sunDateStr, state.sunMinutes);
       if (els.detailSunPill) {
         els.detailSunPill.textContent = cur.isNight ? "Notte" : `~${cur.pct}% al sole`;
+        els.detailSunPill.title = cur.isNight
+          ? "Sole sotto l'orizzonte"
+          : `Sole sul terreno (senza bosco): ~${cur.terrainPct}%`;
       }
       if (els.detailSunFill) {
         els.detailSunFill.style.width = `${cur.isNight ? 0 : cur.pct}%`;
@@ -3103,8 +3224,8 @@ html, body {
       if (els.detailSunSlots) {
         els.detailSunSlots.innerHTML = slots
           .map((m) => {
-            const r = estimateTrailSunPct(hike, grid, state.sunDateStr, m);
-            return `<span class="sun-slot-chip">${minsToTimeStr(m)} <strong>${r.isNight ? "—" : `~${r.pct}%`}</strong></span>`;
+            const r = estimateTrailSunPct(hike, demCtx, state.sunDateStr, m);
+            return `<span class="sun-slot-chip" title="${r.isNight ? "Notte" : `Terreno: ~${r.terrainPct}%`}">${minsToTimeStr(m)} <strong>${r.isNight ? "—" : `~${r.pct}%`}</strong></span>`;
           })
           .join("");
       }
