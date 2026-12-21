@@ -411,6 +411,13 @@ html, body {
   font-weight: 600;
 }
 
+.header-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
 .icon-btn-sm {
   width: 32px;
   height: 32px;
@@ -538,6 +545,281 @@ html, body {
 
 .cat-chip.active .cat-chip-sub {
   color: rgba(8, 8, 7, 0.75);
+}
+
+/* Secondary collapsible tendine below the 6 primary buttons */
+.subfilter-toggles-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.subfilter-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 31px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #14120e;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.subfilter-toggle-btn:hover,
+.subfilter-toggle-btn[aria-expanded="true"] {
+  border-color: var(--border-ochre);
+  color: var(--ochre-bright);
+  background: #1c1812;
+}
+
+.subfilter-chev {
+  font-size: 10px;
+  transition: transform 0.18s ease;
+}
+
+.subfilter-toggle-btn[aria-expanded="true"] .subfilter-chev {
+  transform: rotate(180deg);
+}
+
+.subfilter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--ochre);
+  color: #080807;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.subfilter-panel {
+  margin-top: 7px;
+  padding: 8px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: #12100d;
+  animation: popDown 0.16s ease;
+}
+
+.extra-category-filters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.extra-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 7px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 10.8px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.extra-cat-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ochre-bright);
+  flex-shrink: 0;
+}
+
+.extra-cat-chip:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-ochre);
+}
+
+.extra-cat-chip.active {
+  background: var(--ochre);
+  border-color: var(--ochre-bright);
+  color: #080807;
+  font-weight: 700;
+}
+
+.extra-cat-chip.active svg {
+  color: #080807;
+}
+
+.extra-cat-label {
+  line-height: 1.15;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Non-linear range filters */
+.range-filter-block {
+  padding: 2px 0;
+}
+
+.range-filter-block + .range-filter-block {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #241f18;
+}
+
+.range-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.range-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.range-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ochre-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.single-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+}
+
+.single-range-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+}
+
+.single-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ochre-bright);
+  border: 2.5px solid #080807;
+  box-shadow: 0 0 0 1.5px rgba(224, 164, 47, 0.55);
+  margin-top: -6px;
+}
+
+.single-range-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+}
+
+.single-range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ochre-bright);
+  border: 2.5px solid #080807;
+  box-shadow: 0 0 0 1.5px rgba(224, 164, 47, 0.55);
+}
+
+.dual-range-wrap {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.dual-range-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  pointer-events: none;
+}
+
+.dual-range-fill {
+  position: absolute;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ochre-bright);
+  pointer-events: none;
+}
+
+.dual-range-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.dual-range-input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+
+.dual-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ochre-bright);
+  border: 2.5px solid #080807;
+  box-shadow: 0 0 0 1.5px rgba(224, 164, 47, 0.55);
+  pointer-events: auto;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+.dual-range-input::-moz-range-track {
+  height: 4px;
+  background: transparent;
+}
+
+.dual-range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ochre-bright);
+  border: 2.5px solid #080807;
+  box-shadow: 0 0 0 1.5px rgba(224, 164, 47, 0.55);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.range-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+  margin-top: 1px;
 }
 
 .filter-meta-row {
@@ -920,7 +1202,7 @@ html, body {
 
 .ochre-cta-btn {
   width: 100%;
-  min-height: 42px;
+  min-height: 40px;
   border: none;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--ochre-bright) 0%, var(--ochre) 100%);
@@ -928,6 +1210,7 @@ html, body {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.01em;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -945,27 +1228,56 @@ html, body {
   transform: scale(0.98);
 }
 
-.shademap-ext-link {
-  margin-top: 7px;
+/* Sun % Exposure Meter inside Detail Card */
+.sun-pct-bar {
   width: 100%;
-  min-height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border-radius: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #0b0a08;
   border: 1px solid var(--border);
-  background: rgba(8, 8, 7, 0.55);
-  color: var(--text-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  overflow: hidden;
+  margin-bottom: 6px;
 }
 
-.shademap-ext-link:hover {
+.sun-pct-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ochre-deep) 0%, var(--ochre-bright) 100%);
+  transition: width 0.3s ease;
+}
+
+.sun-slots-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 3px;
+}
+
+.sun-slot-chip {
+  flex: 1;
+  text-align: center;
+  padding: 3px 4px;
+  border-radius: 7px;
+  background: rgba(8, 8, 7, 0.55);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.sun-slot-chip strong {
   color: var(--ochre-bright);
-  border-color: var(--border-ochre);
+}
+
+.sun-daylight-note {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .stats-grid {
@@ -1188,6 +1500,13 @@ html, body {
   gap: 7px;
 }
 
+.primary-btn {
+  width: 100%;
+  border: 1px solid var(--border-ochre);
+  cursor: pointer;
+  font-family: inherit;
+}
+
 .primary-btn,
 .secondary-btn {
   display: inline-flex;
@@ -1226,99 +1545,29 @@ html, body {
 }
 
 /* =========================================================
-   BOTTOM FLOATING SUN & SHADOW ANIMATION DOCK
+   BOTTOM FLOATING TRACK FLY-THROUGH ANIMATION DOCK
    ========================================================= */
-.sun-dock {
+.track-dock {
   position: absolute;
   bottom: calc(12px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 28;
-  width: min(92vw, 460px);
+  width: min(92vw, 456px);
   pointer-events: none;
   transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease;
 }
 
-.sun-dock-mini,
-.sun-dock-expanded {
+.track-dock-card {
   pointer-events: auto;
-  background: rgba(12, 11, 9, 0.93);
+  background: rgba(12, 11, 9, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-ochre);
-  box-shadow: var(--shadow-lg), 0 0 24px rgba(198, 139, 30, 0.08);
-}
-
-/* Compact pill */
-.sun-dock-mini {
-  margin: 0 auto;
-  max-width: 340px;
-  border-radius: 999px;
-  padding: 6px 7px 6px 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.sun-mini-info {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-
-.sun-mini-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.sun-mini-title {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.15;
-}
-
-.sun-mini-sub {
-  font-size: 10.5px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ochre-btn-sm {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 0 14px;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--ochre-bright) 0%, var(--ochre) 100%);
-  color: #080807;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: filter 0.15s ease, transform 0.12s ease;
-}
-
-.ochre-btn-sm:hover {
-  filter: brightness(1.08);
-}
-
-.ochre-btn-sm:active {
-  transform: scale(0.95);
-}
-
-/* Expanded animation dock */
-.sun-dock-expanded {
   border-radius: 18px;
-  padding: 11px 13px 12px;
-  animation: popUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 10px 13px 11px;
+  box-shadow: var(--shadow-lg), 0 0 24px rgba(198, 139, 30, 0.08);
+  animation: popUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes popUp {
@@ -1332,29 +1581,22 @@ html, body {
   }
 }
 
-.sun-exp-header {
+.track-dock-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 
-.sun-exp-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.sun-exp-meta {
+.track-dock-meta {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.sun-dock-title {
-  font-size: 12.5px;
+.track-dock-title {
+  font-size: 12px;
   font-weight: 800;
   color: var(--text-main);
   white-space: nowrap;
@@ -1362,49 +1604,41 @@ html, body {
   text-overflow: ellipsis;
 }
 
-.sun-exposure-pill {
+.track-dock-readout {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--ochre-bright);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
 }
 
-.sun-exp-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.track-follow-btn {
   flex-shrink: 0;
-}
-
-.ghost-link-xs {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-decoration: none;
+  min-height: 26px;
+  padding: 3px 9px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-card);
-  padding: 5px 8px;
-  border-radius: 8px;
-  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.ghost-link-xs:hover {
-  color: var(--ochre-bright);
+.track-follow-btn.active {
+  background: var(--ochre-soft);
   border-color: var(--border-ochre);
+  color: var(--ochre-bright);
 }
 
-.sun-controls-row {
+.track-controls-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
 }
 
-.sun-play-btn {
-  width: 40px;
-  height: 40px;
+.track-play-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: none;
   background: linear-gradient(135deg, var(--ochre-bright) 0%, var(--ochre) 100%);
@@ -1418,135 +1652,255 @@ html, body {
   transition: transform 0.12s ease, filter 0.15s ease;
 }
 
-.sun-play-btn svg {
-  width: 18px;
-  height: 18px;
+.track-play-btn svg {
+  width: 17px;
+  height: 17px;
 }
 
-.sun-play-btn:hover {
+.track-play-btn:hover {
   filter: brightness(1.08);
 }
 
-.sun-play-btn:active {
+.track-play-btn:active {
   transform: scale(0.94);
 }
 
-.sun-speed-btn {
-  min-width: 36px;
-  height: 36px;
+.track-speed-btn {
+  min-width: 34px;
+  height: 34px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text-main);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-.sun-speed-btn:hover {
+.track-speed-btn:hover {
   border-color: var(--border-ochre);
   color: var(--ochre-bright);
 }
 
-.sun-clock-readout {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ochre-bright);
-  font-variant-numeric: tabular-nums;
-  min-width: 58px;
-}
-
-.sun-controls-row .sun-date-input {
-  flex: 1;
-  min-width: 115px;
-}
-
-.sun-timeline-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sun-hourly-bar {
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  height: 10px;
-  border-radius: 5px;
-  overflow: hidden;
-  background: #14120e;
-  cursor: pointer;
-}
-
-.sun-hour-seg {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: opacity 0.12s ease, transform 0.12s ease;
-}
-
-.sun-hour-seg:hover {
-  filter: brightness(1.2);
-}
-
-.sun-hour-seg.active-slot {
-  box-shadow: inset 0 0 0 1.5px #ffffff;
-}
-
-.sun-time-slider {
+.track-slider {
   -webkit-appearance: none;
   appearance: none;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 22px;
   background: transparent;
   margin: 0;
   cursor: pointer;
 }
 
-.sun-time-slider::-webkit-slider-runnable-track {
+.track-slider::-webkit-slider-runnable-track {
   height: 5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #272219 0%, var(--ochre) 50%, #272219 100%);
+  background: linear-gradient(90deg, var(--ochre) 0%, #2c261d 100%);
 }
 
-.sun-time-slider::-webkit-slider-thumb {
+.track-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--ochre-bright);
   border: 3px solid #080807;
   box-shadow: 0 0 0 2px rgba(224, 164, 47, 0.55), 0 3px 10px rgba(0, 0, 0, 0.6);
-  margin-top: -8.5px;
+  margin-top: -7.5px;
 }
 
-.sun-time-slider::-moz-range-track {
+.track-slider::-moz-range-track {
   height: 5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #272219 0%, var(--ochre) 50%, #272219 100%);
+  background: #2c261d;
 }
 
-.sun-time-slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+.track-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--ochre-bright);
   border: 3px solid #080807;
   box-shadow: 0 0 0 2px rgba(224, 164, 47, 0.55);
 }
 
-.sun-timeline-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  font-weight: 600;
+.track-total-lbl {
+  font-size: 11px;
+  font-weight: 700;
   color: var(--text-muted);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RIFUGIO / BIVACCO POPUP
+   ========================================================= */
+.rifugio-popup {
+  min-width: 190px;
+  max-width: 235px;
+}
+
+.rifugio-popup-type {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ochre-bright);
+  margin-bottom: 2px;
+}
+
+.rifugio-popup-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.rifugio-popup-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.rifugio-popup-links {
+  display: flex;
+  gap: 6px;
+}
+
+.rifugio-link-main,
+.rifugio-link-sec {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rifugio-link-main {
+  background: var(--ochre);
+  color: #080807 !important;
+}
+
+.rifugio-link-sec {
+  background: var(--bg-subtle);
+  color: var(--text-main) !important;
+  border: 1px solid var(--border);
+}
+
+/* =========================================================
+   ELEGANT WELCOME MODAL
+   ========================================================= */
+.welcome-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 5, 4, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.22s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.welcome-card {
+  position: relative;
+  width: min(100%, 420px);
+  background: radial-gradient(circle at 85% 12%, rgba(224, 164, 47, 0.14) 0%, #110f0c 58%);
+  border: 1px solid var(--border-ochre);
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+}
+
+.welcome-x-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.welcome-x-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.welcome-x-btn:hover {
+  color: var(--text-main);
+  border-color: var(--border-ochre);
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+  padding-right: 32px;
+}
+
+.welcome-svg {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.welcome-brand h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.welcome-sub {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ochre-bright);
+}
+
+.welcome-body {
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #dfd7c9;
+  margin-bottom: 18px;
+}
+
+.welcome-body p {
+  margin: 0 0 10px;
+}
+
+.welcome-body p:last-child {
+  margin-bottom: 0;
+}
+
+.welcome-cta {
+  min-height: 43px;
+  font-size: 13.5px;
 }
 
 /* Slope Legend */
@@ -1745,7 +2099,7 @@ html, body {
 /* Desktop: gently shift centered floating controls when drawer is open */
 @media (min-width: 900px) {
   #app.drawer-open .map-mode-wrap,
-  #app.drawer-open .sun-dock {
+  #app.drawer-open .track-dock {
     left: calc(50% + var(--sidebar-w) / 2);
   }
   #app.drawer-open .maplibregl-ctrl-bottom-left {
@@ -1761,16 +2115,12 @@ html, body {
   :root {
     --sidebar-w: min(86vw, 316px);
   }
-  .sun-dock {
+  .track-dock {
     width: calc(100vw - 20px);
     max-width: 440px;
   }
-  .sun-dock-expanded {
-    padding: 10px 11px 11px;
-  }
-  .sun-clock-readout {
-    font-size: 18px;
-    min-width: 52px;
+  .track-dock-card {
+    padding: 9px 11px 10px;
   }
   .maplibregl-ctrl-scale {
     display: none;
@@ -1792,9 +2142,6 @@ html, body {
 </head>
 <body>
   <div id="app" class="drawer-open">
-    <!-- Hidden canvas for real-time DEM cast-shadow raymarching -->
-    <canvas id="shadow-canvas" width="256" height="256" hidden></canvas>
-
     <!-- Full-bleed 3D Map Stage -->
     <main id="map-stage" class="map-stage">
       <div id="map" aria-label="Mappa escursioni 3D"></div>
@@ -1830,6 +2177,9 @@ html, body {
             <button type="button" id="toggle-trails" class="chip-btn active" title="Mostra/nascondi rete sentieri">
               Sentieri
             </button>
+            <button type="button" id="toggle-rifugi" class="chip-btn active" title="Mostra/nascondi principali rifugi e bivacchi">
+              Rifugi
+            </button>
             <button type="button" id="toggle-slope" class="chip-btn" title="Mostra/nascondi pendenza pendii">
               Pendenze
             </button>
@@ -1857,81 +2207,37 @@ html, body {
         </div>
       </div>
 
-      <!-- Bottom Floating Sun & Shadow Animation Dock -->
-      <div id="sun-dock" class="sun-dock">
-        <!-- Compact Pill (when shadow mode is off) -->
-        <div id="sun-dock-mini" class="sun-dock-mini">
-          <div class="sun-mini-info">
-            <svg class="icon sun-icon-ochre" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <div class="sun-mini-text">
-              <span class="sun-mini-title">Sole &amp; Ombre</span>
-              <span id="sun-mini-readout" class="sun-mini-sub">Simula la luce del giorno</span>
+      <!-- Bottom Floating Track Fly-Through Animation Dock (shown when a hike is selected) -->
+      <div id="track-dock" class="track-dock hidden" aria-label="Animazione percorso">
+        <div class="track-dock-card">
+          <div class="track-dock-head">
+            <div class="track-dock-meta">
+              <span id="track-dock-title" class="track-dock-title">Percorso</span>
+              <span id="track-dock-readout" class="track-dock-readout">0,0 km · — m</span>
             </div>
-          </div>
-          <button type="button" id="sun-dock-open-btn" class="ochre-btn-sm">
-            <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M4 2.5l9 5.5-9 5.5V2.5z"/>
-            </svg>
-            <span>Simula</span>
-          </button>
-        </div>
-
-        <!-- Expanded Animation Panel (when shadow mode is active) -->
-        <div id="sun-dock-expanded" class="sun-dock-expanded hidden">
-          <div class="sun-exp-header">
-            <div class="sun-exp-title-wrap">
-              <svg class="icon sun-icon-ochre" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <div class="sun-exp-meta">
-                <span id="sun-dock-title" class="sun-dock-title">Sole &amp; Ombre</span>
-                <span id="sun-exposure-pill" class="sun-exposure-pill">Caricamento ombre…</span>
-              </div>
-            </div>
-            <div class="sun-exp-actions">
-              <a id="open-shademap-dock" class="ghost-link-xs" href="https://shademap.app/" target="_blank" rel="noopener">
-                ShadeMap ↗
-              </a>
-              <button type="button" id="sun-dock-close-btn" class="icon-btn-sm" title="Chiudi pannello ombre" aria-label="Chiudi pannello ombre">
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-            </div>
+            <button type="button" id="track-follow-btn" class="track-follow-btn active" title="Segui il percorso con la camera 3D">
+              Segui 3D
+            </button>
           </div>
 
-          <div class="sun-controls-row">
-            <button type="button" id="sun-play-btn" class="sun-play-btn" aria-label="Avvia o metti in pausa animazione sole" title="Avvia / Pausa">
-              <svg id="sun-play-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <div class="track-controls-row">
+            <button type="button" id="track-play-btn" class="track-play-btn" aria-label="Avvia o metti in pausa animazione traccia" title="Avvia / Pausa">
+              <svg id="track-play-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path d="M6 4l10 6-10 6V4z"/>
               </svg>
             </button>
-            <button type="button" id="sun-speed-btn" class="sun-speed-btn" title="Velocità animazione">1×</button>
-            <span id="sun-clock-readout" class="sun-clock-readout">10:30</span>
-            <input type="date" id="sun-date-dock" class="sun-date-input" aria-label="Data simulazione sole" />
-          </div>
-
-          <div class="sun-timeline-wrap">
-            <div id="sun-hourly-bar" class="sun-hourly-bar" role="group" aria-label="Esposizione solare durante la giornata"></div>
+            <button type="button" id="track-speed-btn" class="track-speed-btn" title="Velocità animazione">1×</button>
             <input
               type="range"
-              id="sun-time-slider"
-              class="sun-time-slider"
-              min="300"
-              max="1320"
-              step="5"
-              value="630"
-              aria-label="Ora del giorno"
+              id="track-slider"
+              class="track-slider"
+              min="0"
+              max="1000"
+              step="1"
+              value="0"
+              aria-label="Posizione lungo la traccia"
             />
-            <div class="sun-timeline-labels">
-              <span id="sun-sunrise-lbl">Alba --:--</span>
-              <span id="sun-noon-lbl">Mezzogiorno --:--</span>
-              <span id="sun-sunset-lbl">Tramonto --:--</span>
-            </div>
+            <span id="track-total-lbl" class="track-total-lbl">0 km</span>
           </div>
         </div>
       </div>
@@ -1968,22 +2274,129 @@ html, body {
             </svg>
             <div>
               <h1>Sentieri &amp; Sole</h1>
-              <p class="brand-sub">Lombardia · Ombre 3D</p>
+              <p class="brand-sub">Lombardia · Tracce 3D</p>
             </div>
           </div>
-          <button type="button" id="close-drawer-btn" class="icon-btn-sm" title="Chiudi pannello" aria-label="Chiudi pannello">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
+          <div class="header-btns">
+            <button type="button" id="open-welcome-btn" class="icon-btn-sm" title="Cos'è questo sito" aria-label="Informazioni sul sito">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M10 9.2v4.3M10 6.3v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button type="button" id="close-drawer-btn" class="icon-btn-sm" title="Chiudi pannello" aria-label="Chiudi pannello">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
       <!-- LIST VIEW -->
       <section id="list-view" class="panel-body">
         <div class="filters-box">
-          <!-- 6 Category buttons immediately visible -->
+          <!-- 6 Primary Category buttons immediately visible -->
           <div id="category-filters" class="category-filters" role="group" aria-label="Categorie giri"></div>
+
+          <!-- Two compact collapsible tendine below the 6 main buttons -->
+          <div class="subfilter-toggles-row">
+            <button
+              type="button"
+              id="toggle-extra-cats-btn"
+              class="subfilter-toggle-btn"
+              aria-expanded="false"
+              aria-controls="extra-cats-panel"
+            >
+              <span>Altri filtri</span>
+              <span id="extra-cats-badge" class="subfilter-badge hidden">0</span>
+              <span class="subfilter-chev" aria-hidden="true">▾</span>
+            </button>
+
+            <button
+              type="button"
+              id="toggle-ranges-btn"
+              class="subfilter-toggle-btn"
+              aria-expanded="false"
+              aria-controls="ranges-panel"
+            >
+              <span>Auto · Disl. · Km</span>
+              <span id="ranges-badge" class="subfilter-badge hidden">0</span>
+              <span class="subfilter-chev" aria-hidden="true">▾</span>
+            </button>
+          </div>
+
+          <!-- Secondary Filters Tendina (6 extra categories) -->
+          <div id="extra-cats-panel" class="subfilter-panel hidden" role="group" aria-label="Filtri aggiuntivi">
+            <div id="extra-category-filters" class="extra-category-filters"></div>
+          </div>
+
+          <!-- Non-Linear Sliders Tendina (Auto, Dislivello, Lunghezza) -->
+          <div id="ranges-panel" class="subfilter-panel hidden" role="group" aria-label="Filtri per auto, dislivello e lunghezza">
+            <!-- Drive time from Macherio (single max non-linear stop slider) -->
+            <div class="range-filter-block">
+              <div class="range-header">
+                <span class="range-label">Auto da Macherio</span>
+                <span id="drive-val" class="range-val">Tutti</span>
+              </div>
+              <input
+                type="range"
+                id="drive-slider"
+                class="single-range-input"
+                min="0"
+                max="10"
+                step="1"
+                value="10"
+                aria-label="Tempo massimo in auto da Macherio"
+              />
+              <div class="range-ticks">
+                <span>30'</span>
+                <span>1h</span>
+                <span>2h</span>
+                <span>Tutti</span>
+              </div>
+            </div>
+
+            <!-- Ascent interval (dual-thumb non-linear slider) -->
+            <div class="range-filter-block">
+              <div class="range-header">
+                <span class="range-label">Dislivello +</span>
+                <span id="ascent-val" class="range-val">Tutti</span>
+              </div>
+              <div class="dual-range-wrap">
+                <div class="dual-range-track"></div>
+                <div id="ascent-track" class="dual-range-fill"></div>
+                <input type="range" id="ascent-min" class="dual-range-input" min="0" max="11" step="1" value="0" aria-label="Dislivello minimo" />
+                <input type="range" id="ascent-max" class="dual-range-input" min="0" max="11" step="1" value="11" aria-label="Dislivello massimo" />
+              </div>
+              <div class="range-ticks">
+                <span>0 m</span>
+                <span>500 m</span>
+                <span>1000 m</span>
+                <span>2000+</span>
+              </div>
+            </div>
+
+            <!-- Distance interval (dual-thumb non-linear slider) -->
+            <div class="range-filter-block">
+              <div class="range-header">
+                <span class="range-label">Lunghezza</span>
+                <span id="dist-val" class="range-val">Tutti</span>
+              </div>
+              <div class="dual-range-wrap">
+                <div class="dual-range-track"></div>
+                <div id="dist-track" class="dual-range-fill"></div>
+                <input type="range" id="dist-min" class="dual-range-input" min="0" max="10" step="1" value="0" aria-label="Lunghezza minima" />
+                <input type="range" id="dist-max" class="dual-range-input" min="0" max="10" step="1" value="10" aria-label="Lunghezza massima" />
+              </div>
+              <div class="range-ticks">
+                <span>0 km</span>
+                <span>9 km</span>
+                <span>20 km</span>
+                <span>35+</span>
+              </div>
+            </div>
+          </div>
 
           <div class="filter-meta-row">
             <span id="results-count" class="results-count">0 giri</span>
@@ -2027,7 +2440,7 @@ html, body {
           <h2 id="detail-title" class="detail-title"></h2>
           <p id="detail-zona" class="detail-zona"></p>
 
-          <!-- CENTERPIECE: Sun & Shadow Planner -->
+          <!-- CENTERPIECE: Approx Sun % Exposure + ShadeMap Link -->
           <div id="sun-detail-card" class="sun-detail-card">
             <div class="sun-detail-head">
               <span class="sun-detail-title">
@@ -2035,10 +2448,16 @@ html, body {
                   <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
                   <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                 </svg>
-                Sole &amp; Ombre del giro
+                Esposizione al sole
               </span>
-              <span id="detail-sun-pill" class="detail-sun-pill">Giorno &amp; ora</span>
+              <span id="detail-sun-pill" class="detail-sun-pill">Stima…</span>
             </div>
+
+            <div class="sun-pct-bar" aria-hidden="true">
+              <div id="detail-sun-fill" class="sun-pct-fill" style="width: 0%"></div>
+            </div>
+            <div id="detail-sun-slots" class="sun-slots-row"></div>
+            <div id="detail-sun-daylight" class="sun-daylight-note">Alba --:-- · Tramonto --:--</div>
 
             <div class="sun-detail-inputs">
               <label class="sun-field">
@@ -2051,14 +2470,7 @@ html, body {
               </label>
             </div>
 
-            <button type="button" id="launch-sun-anim-btn" class="ochre-cta-btn">
-              <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M4 2.5l9 5.5-9 5.5V2.5z"/>
-              </svg>
-              <span>Animazione Sole 3D</span>
-            </button>
-
-            <a id="open-shademap-detail" class="shademap-ext-link" href="https://shademap.app/" target="_blank" rel="noopener">
+            <a id="open-shademap-detail" class="ochre-cta-btn" href="https://shademap.app/" target="_blank" rel="noopener">
               <span>Apri su ShadeMap 3D</span>
               <span aria-hidden="true">↗</span>
             </a>
@@ -2087,7 +2499,13 @@ html, body {
           <div id="tab-waypoints" class="tab-panel"></div>
 
           <div class="detail-actions">
-            <a id="open-start-maps-btn" class="primary-btn" href="#" target="_blank" rel="noopener">
+            <button type="button" id="export-gpx-btn" class="primary-btn">
+              <svg class="icon-xs" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 2.5v9m0 0l-3.5-3.5M9 11.5l3.5-3.5M3 14.5h12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Esporta GPX</span>
+            </button>
+            <a id="open-start-maps-btn" class="secondary-btn" href="#" target="_blank" rel="noopener">
               Indicazioni da Macherio ↗
             </a>
             <a id="open-pdf-btn" class="secondary-btn hidden" href="#" target="_blank" rel="noopener">
@@ -2097,6 +2515,41 @@ html, body {
         </div>
       </section>
     </aside>
+
+    <!-- Elegant Welcome Modal on Open -->
+    <div id="welcome-modal" class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome-card">
+        <button type="button" id="welcome-x-btn" class="welcome-x-btn" aria-label="Chiudi presentazione">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="welcome-brand">
+          <svg class="welcome-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="22" cy="9" r="3.5" stroke="#e0a42f" stroke-width="1.8"/>
+            <path d="M3 25L13 8L20 19L23.5 14L29 25H3Z" stroke="#e0a42f" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h2 id="welcome-title">Sentieri &amp; Sole</h2>
+            <p class="welcome-sub">Lombardia · 1.739 giri</p>
+          </div>
+        </div>
+
+        <div class="welcome-body">
+          <p>
+            Questo sito non vuole sostituire le principali app di montagna che ci sono già in giro: è pensato come uno strumento veloce per scovare qualche giro nuovo che non hai ancora fatto.
+          </p>
+          <p>
+            Soprattutto serve a capire al volo se un percorso è adatto alla stagione guardando l'esposizione al sole — così d'inverno puoi cercare un po' di calore e nelle giornate più calde scegliere una gita bella ombreggiata.
+          </p>
+        </div>
+
+        <button type="button" id="welcome-close-btn" class="ochre-cta-btn welcome-cta">
+          Scopri i giri
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -2106,14 +2559,21 @@ html, body {
   "use strict";
 
   const PAGE_SIZE = 60;
-  const SHADOW_GRID_SIZE = 256;
+  const SHADOW_GRID_SIZE = 192;
   const DEM_ZOOM = 11;
   const MACHERIO_ORIGIN = "Macherio,MB,Italy";
   const IS_LOCAL_PDF_SERVER =
     window.location.protocol.startsWith("http") &&
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
+  // Non-linear discrete stops requested by user
+  // Car drive time: 30' to 1h step 10', 1h+ step 20'
+  const DRIVE_STOPS = [30, 40, 50, 60, 80, 100, 120, 140, 160, 180, Infinity];
+  const ASCENT_STOPS = [0, 150, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, Infinity];
+  const DIST_STOPS = [0, 3, 5, 7, 9, 12, 15, 20, 25, 35, Infinity];
+
   const ICONS = {
+    // Primary 6
     slope_low:
       '<svg class="cat-chip-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 13l14-4M3 16h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7" cy="11.8" r="1.4" fill="currentColor"/></svg>',
     loop:
@@ -2126,23 +2586,33 @@ html, body {
       '<svg class="cat-chip-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L5.5 10h3l-2.5 5h8l-2.5-5h3L10 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 15v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     home:
       '<svg class="cat-chip-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 9.5L10 3.5l7 6V16.5H3V9.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 16.5v-4.2h4v4.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+
+    // Secondary 6
+    lake:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 9c1.8-1.6 3.7-1.6 5.5 0s3.7 1.6 5.5 0 3.2-1.6 4-.8M2.5 13c1.8-1.6 3.7-1.6 5.5 0s3.7 1.6 5.5 0 3.2-1.6 4-.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    forest:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3.5L3.8 9.2h2L3.5 13.5h7L8.2 9.2h2L7 3.5zM13.5 6.5l-2.2 4h1.5l-1.7 3h5l-1.7-3h1.5l-2.4-4z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M7 13.5V16.5M13.5 13.5V16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    meadow:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 14.5c3.5-3.2 11.5-3.2 15 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.5 12.2l-1-3M10 11.8V7.5M13.5 12.2l1-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    hut:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.8 10L10 4l7.2 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 9.2v6.8h10.4V9.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 16v-3.5h3V16" stroke="currentColor" stroke-width="1.5"/></svg>',
+    safe_snow:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8l6 2.4v4.7c0 3.7-2.6 6.2-6 7.3-3.4-1.1-6-3.6-6-7.3V5.2l6-2.4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.3 10.2l2 2 3.7-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    snow_long:
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8v14.4M3.8 6.4l12.4 7.2M16.2 6.4L3.8 13.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/></svg>',
+
     play: '<path d="M6 4l10 6-10 6V4z"/>',
     pause: '<path d="M5.5 4h3.2v12H5.5V4zm5.8 0h3.2v12h-3.2V4z"/>',
   };
 
   function getTodayIso() {
     const now = new Date();
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const dd = String(now.getDate()).padStart(2, "0");
-    return `${yyyy}-${mm}-${dd}`;
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   }
 
   function minsToTimeStr(mins) {
     const clamped = Math.max(0, Math.min(1439, Math.round(mins)));
-    const hh = String(Math.floor(clamped / 60)).padStart(2, "0");
-    const mm = String(clamped % 60).padStart(2, "0");
-    return `${hh}:${mm}`;
+    return `${String(Math.floor(clamped / 60)).padStart(2, "0")}:${String(clamped % 60).padStart(2, "0")}`;
   }
 
   function timeStrToMins(str) {
@@ -2152,11 +2622,43 @@ html, body {
     return Math.max(0, Math.min(1439, Number(m[1]) * 60 + Number(m[2])));
   }
 
+  function formatDriveStop(val) {
+    if (!Number.isFinite(val)) return "Tutti";
+    if (val < 60) return `${val} min`;
+    const h = Math.floor(val / 60);
+    const m = val % 60;
+    return m === 0 ? `${h}h` : `${h}h ${m}`;
+  }
+
+  function formatAscentStop(val, isMax) {
+    if (!Number.isFinite(val)) return "2000+ m";
+    return isMax ? `${val} m` : `${val} m`;
+  }
+
+  function formatDistStop(val) {
+    if (!Number.isFinite(val)) return "35+ km";
+    return `${val} km`;
+  }
+
   const state = {
     meta: null,
     categories: [],
     catMap: new Map(),
+    extraCategories: [],
+    extraCatMap: new Map(),
+    rifugi: [],
     selectedCats: new Set(),
+    selectedExtraCats: new Set(),
+    extraPanelOpen: false,
+    rangesPanelOpen: false,
+
+    // Non-linear range indices
+    driveMaxIdx: DRIVE_STOPS.length - 1,
+    ascentMinIdx: 0,
+    ascentMaxIdx: ASCENT_STOPS.length - 1,
+    distMinIdx: 0,
+    distMaxIdx: DIST_STOPS.length - 1,
+
     hikes: [],
     filteredHikes: [],
     renderedCount: 0,
@@ -2167,6 +2669,7 @@ html, body {
     search: "",
     basemap: "topo",
     showTrails: true,
+    showRifugi: true,
     showSlope: false,
     showWaypoints: true,
     is3D: true,
@@ -2174,23 +2677,21 @@ html, body {
     drawerOpen: window.innerWidth > 768,
     mapModeOpen: false,
 
-    // Sun & Shadow simulation state
-    sunMode: false,
-    sunPlaying: false,
-    sunSpeed: 1, // 1x or 2x
+    // Sun % estimate state (no in-app light animation)
     sunDateStr: getTodayIso(),
-    sunMinutes: 630, // 10:30
-    sunRange: { sunriseMin: 460, sunsetMin: 1000, noonMin: 730 },
-    sunRafId: null,
-    sunLastFrameTs: 0,
-    sunSimFloatMins: 630,
-    demGrid: null,
-    demGridKey: null,
+    sunMinutes: 630,
     demTileCache: new Map(),
-    sunLoading: false,
-    sunHourlyProfile: [],
-    lastShadowCoordsKey: "",
-    canvasSourcePlaying: false,
+    sunCalcToken: 0,
+
+    // Track fly-through animation state
+    trackData: null, // { pts: [[lon,lat,ele],...], cumKm: [...], totalKm }
+    trackProgress: 0, // 0..1
+    trackPlaying: false,
+    trackSpeed: 1, // 1, 2, 4
+    trackFollow: true,
+    trackRafId: null,
+    trackLastTs: 0,
+    trackLastCamTs: 0,
 
     // Map objects
     map: null,
@@ -2201,10 +2702,13 @@ html, body {
 
   const els = {
     app: document.getElementById("app"),
-    shadowCanvas: document.getElementById("shadow-canvas"),
     sidebar: document.getElementById("sidebar"),
     drawerToggleBtn: document.getElementById("drawer-toggle-btn"),
     closeDrawerBtn: document.getElementById("close-drawer-btn"),
+    openWelcomeBtn: document.getElementById("open-welcome-btn"),
+    welcomeModal: document.getElementById("welcome-modal"),
+    welcomeCloseBtn: document.getElementById("welcome-close-btn"),
+    welcomeXBtn: document.getElementById("welcome-x-btn"),
     drawerBackdrop: document.getElementById("drawer-backdrop"),
     mapModeWrap: document.getElementById("map-mode-wrap"),
     mapModeToggle: document.getElementById("map-mode-toggle"),
@@ -2212,6 +2716,23 @@ html, body {
     listView: document.getElementById("list-view"),
     detailView: document.getElementById("detail-view"),
     categoryFilters: document.getElementById("category-filters"),
+    toggleExtraCatsBtn: document.getElementById("toggle-extra-cats-btn"),
+    extraCatsBadge: document.getElementById("extra-cats-badge"),
+    extraCatsPanel: document.getElementById("extra-cats-panel"),
+    extraCategoryFilters: document.getElementById("extra-category-filters"),
+    toggleRangesBtn: document.getElementById("toggle-ranges-btn"),
+    rangesBadge: document.getElementById("ranges-badge"),
+    rangesPanel: document.getElementById("ranges-panel"),
+    driveSlider: document.getElementById("drive-slider"),
+    driveVal: document.getElementById("drive-val"),
+    ascentMin: document.getElementById("ascent-min"),
+    ascentMax: document.getElementById("ascent-max"),
+    ascentTrack: document.getElementById("ascent-track"),
+    ascentVal: document.getElementById("ascent-val"),
+    distMin: document.getElementById("dist-min"),
+    distMax: document.getElementById("dist-max"),
+    distTrack: document.getElementById("dist-track"),
+    distVal: document.getElementById("dist-val"),
     clearCatsBtn: document.getElementById("clear-cats-btn"),
     resultsCount: document.getElementById("results-count"),
     searchInput: document.getElementById("search-input"),
@@ -2222,9 +2743,11 @@ html, body {
     detailTitle: document.getElementById("detail-title"),
     detailZona: document.getElementById("detail-zona"),
     detailSunPill: document.getElementById("detail-sun-pill"),
+    detailSunFill: document.getElementById("detail-sun-fill"),
+    detailSunSlots: document.getElementById("detail-sun-slots"),
+    detailSunDaylight: document.getElementById("detail-sun-daylight"),
     sunDateDetail: document.getElementById("sun-date-detail"),
     sunTimeDetail: document.getElementById("sun-time-detail"),
-    launchSunAnimBtn: document.getElementById("launch-sun-anim-btn"),
     openShademapDetail: document.getElementById("open-shademap-detail"),
     detailStats: document.getElementById("detail-stats"),
     profileCard: document.getElementById("profile-card"),
@@ -2234,34 +2757,27 @@ html, body {
     tabDescrizione: document.getElementById("tab-descrizione"),
     tabArrivare: document.getElementById("tab-arrivare"),
     tabWaypoints: document.getElementById("tab-waypoints"),
+    exportGpxBtn: document.getElementById("export-gpx-btn"),
     openPdfBtn: document.getElementById("open-pdf-btn"),
     openStartMapsBtn: document.getElementById("open-start-maps-btn"),
     toggleTrails: document.getElementById("toggle-trails"),
+    toggleRifugi: document.getElementById("toggle-rifugi"),
     toggleSlope: document.getElementById("toggle-slope"),
     toggleWaypoints: document.getElementById("toggle-waypoints"),
     toggle3D: document.getElementById("toggle-3d"),
     fitAllBtn: document.getElementById("fit-all-btn"),
     slopeLegend: document.getElementById("slope-legend"),
 
-    // Sun dock elements
-    sunDockMini: document.getElementById("sun-dock-mini"),
-    sunMiniReadout: document.getElementById("sun-mini-readout"),
-    sunDockOpenBtn: document.getElementById("sun-dock-open-btn"),
-    sunDockExpanded: document.getElementById("sun-dock-expanded"),
-    sunDockTitle: document.getElementById("sun-dock-title"),
-    sunExposurePill: document.getElementById("sun-exposure-pill"),
-    openShademapDock: document.getElementById("open-shademap-dock"),
-    sunDockCloseBtn: document.getElementById("sun-dock-close-btn"),
-    sunPlayBtn: document.getElementById("sun-play-btn"),
-    sunPlayIcon: document.getElementById("sun-play-icon"),
-    sunSpeedBtn: document.getElementById("sun-speed-btn"),
-    sunClockReadout: document.getElementById("sun-clock-readout"),
-    sunDateDock: document.getElementById("sun-date-dock"),
-    sunHourlyBar: document.getElementById("sun-hourly-bar"),
-    sunTimeSlider: document.getElementById("sun-time-slider"),
-    sunSunriseLbl: document.getElementById("sun-sunrise-lbl"),
-    sunNoonLbl: document.getElementById("sun-noon-lbl"),
-    sunSunsetLbl: document.getElementById("sun-sunset-lbl"),
+    // Track fly-through dock
+    trackDock: document.getElementById("track-dock"),
+    trackDockTitle: document.getElementById("track-dock-title"),
+    trackDockReadout: document.getElementById("track-dock-readout"),
+    trackFollowBtn: document.getElementById("track-follow-btn"),
+    trackPlayBtn: document.getElementById("track-play-btn"),
+    trackPlayIcon: document.getElementById("track-play-icon"),
+    trackSpeedBtn: document.getElementById("track-speed-btn"),
+    trackSlider: document.getElementById("track-slider"),
+    trackTotalLbl: document.getElementById("track-total-lbl"),
   };
 
   function esc(str) {
@@ -2273,8 +2789,28 @@ html, body {
       .replace(/"/g, "&quot;");
   }
 
+  function escXml(str) {
+    if (str == null) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
   function formatIntIt(num) {
     return String(Math.round(Number(num) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
+  function haversineKm(lon1, lat1, lon2, lat2) {
+    const R = 6371.0;
+    const p1 = (lat1 * Math.PI) / 180;
+    const p2 = (lat2 * Math.PI) / 180;
+    const dp = ((lat2 - lat1) * Math.PI) / 180;
+    const dl = ((lon2 - lon1) * Math.PI) / 180;
+    const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
   }
 
   function mapsPlaceUrl(lat, lon) {
@@ -2305,25 +2841,6 @@ html, body {
     return map[code] || code || "E";
   }
 
-  function getActiveSunBounds() {
-    if (state.selectedDetail && Array.isArray(state.selectedDetail.bounds)) {
-      return state.selectedDetail.bounds;
-    }
-    if (state.map) {
-      const b = state.map.getBounds();
-      return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
-    }
-    return [9.25, 45.78, 9.50, 45.95];
-  }
-
-  function getActiveCenter() {
-    const b = getActiveSunBounds();
-    return {
-      lon: (b[0] + b[2]) / 2,
-      lat: (b[1] + b[3]) / 2,
-    };
-  }
-
   function buildShadeMapUrl(bounds, dateStr, mins) {
     const lat = ((bounds[1] + bounds[3]) / 2).toFixed(5);
     const lon = ((bounds[0] + bounds[2]) / 2).toFixed(5);
@@ -2335,16 +2852,8 @@ html, body {
     return `https://shademap.app/@${lat},${lon},${zoom}z,${ts}t,0b,45p,0m`;
   }
 
-  function updateShadeMapLinks() {
-    const bounds = getActiveSunBounds();
-    const url = buildShadeMapUrl(bounds, state.sunDateStr, state.sunMinutes);
-    if (els.openShademapDetail) els.openShademapDetail.href = url;
-    if (els.openShademapDock) els.openShademapDock.href = url;
-  }
-
   /* =========================================================
-     ASTRONOMICAL SOLAR POSITION MATH (NOAA / SunCalc standard)
-     Azimuth: 0° = North, 90° = East, 180° = South, 270° = West
+     ASTRONOMICAL SOLAR POSITION + LIGHTWEIGHT DEM SUN %
      ========================================================= */
   const RAD = Math.PI / 180;
   const DAY_MS = 86400000;
@@ -2361,19 +2870,10 @@ html, body {
     const C = (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) * RAD;
     const P = 102.9372 * RAD;
     const L = M + C + P + Math.PI;
-    const dec = Math.asin(Math.sin(OBLIQUITY) * Math.sin(L));
-    const ra = Math.atan2(Math.sin(L) * Math.cos(OBLIQUITY), Math.cos(L));
-    return { dec, ra };
-  }
-
-  function siderealTime(d, lw) {
-    return (280.16 + 360.9856235 * d) * RAD - lw;
-  }
-
-  function compassDir(deg) {
-    const dirs = ["Nord", "Nord-Est", "Est", "Sud-Est", "Sud", "Sud-Ovest", "Ovest", "Nord-Ovest"];
-    const idx = Math.round(((deg % 360) + 360) % 360 / 45) % 8;
-    return dirs[idx];
+    return {
+      dec: Math.asin(Math.sin(OBLIQUITY) * Math.sin(L)),
+      ra: Math.atan2(Math.sin(L) * Math.cos(OBLIQUITY), Math.cos(L)),
+    };
   }
 
   function getSunPosition(date, lat, lon) {
@@ -2381,26 +2881,15 @@ html, body {
     const phi = lat * RAD;
     const d = toDays(date);
     const c = solarCoords(d);
-    const H = siderealTime(d, lw) - c.ra;
-
-    const altitudeRad = Math.asin(
-      Math.sin(phi) * Math.sin(c.dec) + Math.cos(phi) * Math.cos(c.dec) * Math.cos(H)
-    );
-    // Standard SunCalc azimuth is from South (+West); add PI to make 0=North, clockwise
-    const azFromSouth = Math.atan2(
-      Math.sin(H),
-      Math.cos(H) * Math.sin(phi) - Math.tan(c.dec) * Math.cos(phi)
-    );
+    const H = (280.16 + 360.9856235 * d) * RAD - lw - c.ra;
+    const altitudeRad = Math.asin(Math.sin(phi) * Math.sin(c.dec) + Math.cos(phi) * Math.cos(c.dec) * Math.cos(H));
+    const azFromSouth = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(c.dec) * Math.cos(phi));
     const azimuthRad = (azFromSouth + Math.PI + Math.PI * 2) % (Math.PI * 2);
-    const azimuthDeg = (azimuthRad * 180) / Math.PI;
-    const altitudeDeg = (altitudeRad * 180) / Math.PI;
-
     return {
       azimuthRad,
       altitudeRad,
-      azimuthDeg,
-      altitudeDeg,
-      compassLabel: compassDir(azimuthDeg),
+      azimuthDeg: (azimuthRad * 180) / Math.PI,
+      altitudeDeg: (altitudeRad * 180) / Math.PI,
     };
   }
 
@@ -2413,48 +2902,22 @@ html, body {
   function getSunDayRange(dateStr, lat, lon) {
     let sunriseMin = null;
     let sunsetMin = null;
-    let maxAlt = -999;
-    let noonMin = 720;
     let prevAlt = -999;
-
     for (let m = 240; m <= 1380; m += 5) {
       const pos = getSunPosition(makeLocalDate(dateStr, m), lat, lon);
-      if (pos.altitudeDeg > maxAlt) {
-        maxAlt = pos.altitudeDeg;
-        noonMin = m;
-      }
-      if (prevAlt <= 0 && pos.altitudeDeg > 0 && sunriseMin === null) {
-        sunriseMin = m;
-      }
-      if (prevAlt > 0 && pos.altitudeDeg <= 0 && sunriseMin !== null && sunsetMin === null) {
-        sunsetMin = m;
-      }
+      if (prevAlt <= 0 && pos.altitudeDeg > 0 && sunriseMin === null) sunriseMin = m;
+      if (prevAlt > 0 && pos.altitudeDeg <= 0 && sunriseMin !== null && sunsetMin === null) sunsetMin = m;
       prevAlt = pos.altitudeDeg;
     }
-
-    return {
-      sunriseMin: sunriseMin ?? 460,
-      sunsetMin: sunsetMin ?? 1020,
-      noonMin,
-    };
+    return { sunriseMin: sunriseMin ?? 460, sunsetMin: sunsetMin ?? 1020 };
   }
 
-  /* =========================================================
-     DEM TILE FETCHING & TRUE CAST-SHADOW RAYMARCHING ENGINE
-     ========================================================= */
-  function lonToTileX(lon, z) {
-    return ((lon + 180) / 360) * Math.pow(2, z);
-  }
-
+  function lonToTileX(lon, z) { return ((lon + 180) / 360) * Math.pow(2, z); }
   function latToTileY(lat, z) {
     const rad = (lat * Math.PI) / 180;
     return ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * Math.pow(2, z);
   }
-
-  function tileXToLon(x, z) {
-    return (x / Math.pow(2, z)) * 360 - 180;
-  }
-
+  function tileXToLon(x, z) { return (x / Math.pow(2, z)) * 360 - 180; }
   function tileYToLat(y, z) {
     const n = Math.PI - (2 * Math.PI * y) / Math.pow(2, z);
     return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
@@ -2463,17 +2926,15 @@ html, body {
   async function fetchTerrariumTile(z, x, y) {
     const key = `${z}/${x}/${y}`;
     if (state.demTileCache.has(key)) return state.demTileCache.get(key);
-
     const url = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
-    const promise = (async () => {
+    const p = (async () => {
       const resp = await fetch(url, { mode: "cors" });
       if (!resp.ok) throw new Error(`DEM HTTP ${resp.status}`);
       const blob = await resp.blob();
       const bmp = await createImageBitmap(blob);
       const size = 256;
       const c = document.createElement("canvas");
-      c.width = size;
-      c.height = size;
+      c.width = size; c.height = size;
       const ctx = c.getContext("2d");
       ctx.drawImage(bmp, 0, 0, size, size);
       bmp.close();
@@ -2485,69 +2946,35 @@ html, body {
       }
       return elev;
     })();
-
-    state.demTileCache.set(key, promise);
-    try {
-      return await promise;
-    } catch (err) {
-      state.demTileCache.delete(key);
-      throw err;
-    }
+    state.demTileCache.set(key, p);
+    try { return await p; } catch (e) { state.demTileCache.delete(key); throw e; }
   }
 
-  async function ensureDemGridForBounds(bounds) {
-    const padLon = 0.06;
-    const padLat = 0.045;
-    const minLon = bounds[0] - padLon;
-    const maxLon = bounds[2] + padLon;
-    const minLat = bounds[1] - padLat;
-    const maxLat = bounds[3] + padLat;
-
-    let x0 = Math.floor(lonToTileX(minLon, DEM_ZOOM));
-    let x1 = Math.floor(lonToTileX(maxLon, DEM_ZOOM));
-    let y0 = Math.floor(latToTileY(maxLat, DEM_ZOOM));
-    let y1 = Math.floor(latToTileY(minLat, DEM_ZOOM));
-
-    // Cap tile span at 3x3 around center for speed & mobile memory
+  async function fetchDemGridForBounds(bounds) {
+    const padLon = 0.055;
+    const padLat = 0.04;
+    let x0 = Math.floor(lonToTileX(bounds[0] - padLon, DEM_ZOOM));
+    let x1 = Math.floor(lonToTileX(bounds[2] + padLon, DEM_ZOOM));
+    let y0 = Math.floor(latToTileY(bounds[3] + padLat, DEM_ZOOM));
+    let y1 = Math.floor(latToTileY(bounds[1] - padLat, DEM_ZOOM));
     const cx = Math.floor(lonToTileX((bounds[0] + bounds[2]) / 2, DEM_ZOOM));
     const cy = Math.floor(latToTileY((bounds[1] + bounds[3]) / 2, DEM_ZOOM));
-    if (x1 - x0 > 2) {
-      x0 = cx - 1;
-      x1 = cx + 1;
-    }
-    if (y1 - y0 > 2) {
-      y0 = cy - 1;
-      y1 = cy + 1;
-    }
+    if (x1 - x0 > 2) { x0 = cx - 1; x1 = cx + 1; }
+    if (y1 - y0 > 2) { y0 = cy - 1; y1 = cy + 1; }
 
-    const gridKey = `${DEM_ZOOM}:${x0}-${x1}:${y0}-${y1}`;
-    if (state.demGrid && state.demGridKey === gridKey) {
-      return state.demGrid;
-    }
-
-    const tilesX = x1 - x0 + 1;
-    const tilesY = y1 - y0 + 1;
     const jobs = [];
     for (let ty = y0; ty <= y1; ty++) {
       for (let tx = x0; tx <= x1; tx++) {
-        jobs.push(
-          fetchTerrariumTile(DEM_ZOOM, tx, ty).then((elev) => ({ tx, ty, elev }))
-        );
+        jobs.push(fetchTerrariumTile(DEM_ZOOM, tx, ty).then((elev) => ({ tx, ty, elev })));
       }
     }
     const results = await Promise.all(jobs);
+    const tileMap = new Map(results.map((r) => [`${r.tx},${r.ty}`, r.elev]));
 
-    // Stitch & downsample cleanly into SHADOW_GRID_SIZE x SHADOW_GRID_SIZE
     const S = SHADOW_GRID_SIZE;
-    const srcW = tilesX * 256;
-    const srcH = tilesY * 256;
+    const srcW = (x1 - x0 + 1) * 256;
+    const srcH = (y1 - y0 + 1) * 256;
     const elev = new Float32Array(S * S);
-
-    const tileMap = new Map();
-    for (const r of results) {
-      tileMap.set(`${r.tx},${r.ty}`, r.elev);
-    }
-
     for (let gy = 0; gy < S; gy++) {
       const sy = Math.min(srcH - 1, Math.floor((gy / S) * srcH));
       const ty = y0 + Math.floor(sy / 256);
@@ -2566,11 +2993,9 @@ html, body {
     const north = tileYToLat(y0, DEM_ZOOM);
     const south = tileYToLat(y1 + 1, DEM_ZOOM);
     const midLatRad = (((north + south) / 2) * Math.PI) / 180;
-
     const mPerPxX = ((east - west) * 111320 * Math.cos(midLatRad)) / S;
     const mPerPxY = ((north - south) * 110540) / S;
 
-    // Precompute surface gradients for fast self-shadowing
     const dzdx = new Float32Array(S * S);
     const dzdy = new Float32Array(S * S);
     for (let y = 0; y < S; y++) {
@@ -2580,37 +3005,14 @@ html, body {
         const xL = Math.max(0, x - 1);
         const xR = Math.min(S - 1, x + 1);
         dzdx[y * S + x] = (elev[y * S + xR] - elev[y * S + xL]) / (2 * mPerPxX);
-        // Screen Y goes down (south), so north is yU
         dzdy[y * S + x] = (elev[yU * S + x] - elev[yD * S + x]) / (2 * mPerPxY);
       }
     }
 
-    const grid = {
-      size: S,
-      elev,
-      dzdx,
-      dzdy,
-      west,
-      east,
-      north,
-      south,
-      mPerPxX,
-      mPerPxY,
-      coordinates: [
-        [west, north],
-        [east, north],
-        [east, south],
-        [west, south],
-      ],
-    };
-
-    state.demGrid = grid;
-    state.demGridKey = gridKey;
-    return grid;
+    return { size: S, elev, dzdx, dzdy, west, east, north, south, mPerPxX, mPerPxY };
   }
 
-  // Progressive raymarch distances (in grid pixels) covering near cliffs up to ~8 km peaks
-  const RAY_STEPS = [1, 2, 3, 4.5, 6, 8, 11, 14, 18, 22, 27, 33, 40, 48, 57, 67, 78];
+  const RAY_STEPS = [1, 2, 3, 4.5, 6.5, 9, 12, 16, 21, 27, 34, 42, 52, 62];
 
   function computeShadowFactorAt(grid, gx, gy, sunDirX, sunDirY, tanAlt, meterPerStep) {
     const S = grid.size;
@@ -2619,503 +3021,390 @@ html, body {
     const idx = Math.round(y0) * S + Math.round(x0);
     const h0 = grid.elev[idx];
 
-    // Local slope dot product against sun direction vector
-    // In our grid: dzdx points East, dzdy points North; normal = (-dzdx, -dzdy, 1)
-    const sx = sunDirX;
-    const sy = -sunDirY; // convert grid Y-down to North-up
     const cosAlt = 1 / Math.sqrt(1 + tanAlt * tanAlt);
     const sinAlt = tanAlt * cosAlt;
-    const sunNx = sx * cosAlt;
-    const sunNy = sy * cosAlt;
-    const sunNz = sinAlt;
-
     const gdx = grid.dzdx[idx];
     const gdy = grid.dzdy[idx];
     const nLen = Math.sqrt(gdx * gdx + gdy * gdy + 1);
-    const ndotl = (-gdx * sunNx - gdy * sunNy + sunNz) / nLen;
+    const ndotl = (-gdx * sunDirX * cosAlt - gdy * (-sunDirY) * cosAlt + sinAlt) / nLen;
+    if (ndotl <= -0.04) return 0;
 
-    // Self-shadow factor (0 = full shade, 1 = full lit)
-    let lit = Math.max(0, Math.min(1, (ndotl + 0.04) / 0.28));
-    if (lit <= 0.02) return 0;
-
-    // Cast shadow raymarch from distant ridges
-    const elev = grid.elev;
     let maxBlock = 0;
     for (let k = 0; k < RAY_STEPS.length; k++) {
       const distPx = RAY_STEPS[k];
       const rx = Math.round(x0 + sunDirX * distPx);
       const ry = Math.round(y0 + sunDirY * distPx);
       if (rx < 0 || rx >= S || ry < 0 || ry >= S) break;
-
-      const sampleH = elev[ry * S + rx];
-      const rayH = h0 + tanAlt * (distPx * meterPerStep);
-      const diff = sampleH - rayH;
+      const diff = grid.elev[ry * S + rx] - (h0 + tanAlt * (distPx * meterPerStep));
       if (diff > 0) {
-        const soft = Math.min(1, diff / (12 + distPx * 0.7));
+        const soft = Math.min(1, diff / (14 + distPx * 0.8));
         if (soft > maxBlock) maxBlock = soft;
         if (maxBlock >= 0.99) return 0;
       }
     }
-
-    return lit * (1 - maxBlock);
+    return (1 - maxBlock) * Math.max(0, Math.min(1, (ndotl + 0.04) / 0.25));
   }
 
-  function updateHillshadeForSun(sunPos) {
-    if (!state.map || !state.map.getLayer("layer-hillshade")) return;
-    if (!state.sunMode) {
-      state.map.setPaintProperty("layer-hillshade", "hillshade-illumination-direction", 315);
-      state.map.setPaintProperty("layer-hillshade", "hillshade-exaggeration", state.basemap === "winter" ? 0.55 : 0.35);
-      state.map.setPaintProperty("layer-hillshade", "hillshade-shadow-color", state.basemap === "winter" ? "#475569" : "#0b0a08");
-      return;
-    }
-    const az = ((sunPos.azimuthDeg % 360) + 360) % 360;
-    const alt = sunPos.altitudeDeg;
-    state.map.setPaintProperty("layer-hillshade", "hillshade-illumination-direction", az);
-    const ex = alt <= 0 ? 0.65 : Math.max(0.28, Math.min(0.85, 0.9 - alt / 100));
-    state.map.setPaintProperty("layer-hillshade", "hillshade-exaggeration", ex);
-    state.map.setPaintProperty("layer-hillshade", "hillshade-shadow-color", "#080b16");
-    state.map.setPaintProperty("layer-hillshade", "hillshade-highlight-color", alt < 18 ? "#f4c96b" : "#fff7e0");
-  }
-
-  function refreshCanvasSource(grid) {
-    if (!state.map) return;
-    const src = state.map.getSource("shadow-source");
-    if (!src) return;
-
-    const coordsKey = grid ? grid.coordinates.flat().map((v) => v.toFixed(4)).join(",") : "";
-    if (grid && coordsKey !== state.lastShadowCoordsKey) {
-      src.setCoordinates(grid.coordinates);
-      state.lastShadowCoordsKey = coordsKey;
-    }
-    if (state.map.getLayer("layer-shadow")) {
-      state.map.setLayoutProperty("layer-shadow", "visibility", state.sunMode ? "visible" : "none");
-    }
-    if (typeof src.play === "function") {
-      if (!state.canvasSourcePlaying) {
-        src.play();
-        state.canvasSourcePlaying = true;
-      }
-      // Pause after a frame when not animating to save battery on mobile
-      if (!state.sunPlaying && typeof src.pause === "function") {
-        requestAnimationFrame(() => {
-          if (!state.sunPlaying && state.canvasSourcePlaying) {
-            src.pause();
-            state.canvasSourcePlaying = false;
-          }
-        });
-      }
-    }
-    state.map.triggerRepaint();
-  }
-
-  function renderShadowFrame(grid, sunPos) {
-    if (!els.shadowCanvas || !grid) return;
-    const S = grid.size;
-    if (els.shadowCanvas.width !== S) els.shadowCanvas.width = S;
-    if (els.shadowCanvas.height !== S) els.shadowCanvas.height = S;
-
-    const ctx = els.shadowCanvas.getContext("2d");
-    const img = ctx.createImageData(S, S);
-    const out = img.data;
-
-    if (sunPos.altitudeRad <= 0.008) {
-      // Nighttime / below horizon
-      for (let i = 0; i < S * S; i++) {
-        const j = i * 4;
-        out[j] = 8;
-        out[j + 1] = 10;
-        out[j + 2] = 18;
-        out[j + 3] = 168;
-      }
-      ctx.putImageData(img, 0, 0);
-      refreshCanvasSource(grid);
-      return;
-    }
+  function estimateTrailSunPct(detail, grid, dateStr, mins) {
+    const lat = (detail.bounds[1] + detail.bounds[3]) / 2;
+    const lon = (detail.bounds[0] + detail.bounds[2]) / 2;
+    const sunPos = getSunPosition(makeLocalDate(dateStr, mins), lat, lon);
+    if (sunPos.altitudeRad <= 0.008) return { pct: 0, isNight: true };
 
     const sunDirX = Math.sin(sunPos.azimuthRad);
     const sunDirY = -Math.cos(sunPos.azimuthRad);
     const tanAlt = Math.tan(sunPos.altitudeRad);
     const meterPerStep = Math.hypot(sunDirX * grid.mPerPxX, sunDirY * grid.mPerPxY);
-    const goldenWarm = sunPos.altitudeDeg < 20;
+    const track = detail.track || [];
+    if (track.length === 0) return { pct: 0, isNight: false };
 
-    for (let y = 0; y < S; y++) {
-      for (let x = 0; x < S; x++) {
-        const lit = computeShadowFactorAt(grid, x, y, sunDirX, sunDirY, tanAlt, meterPerStep);
-        const idx = (y * S + x) * 4;
-        if (lit < 0.999) {
-          const shade = 1 - lit;
-          out[idx] = 8;
-          out[idx + 1] = 11;
-          out[idx + 2] = 22;
-          out[idx + 3] = Math.round(shade * 146);
-        } else {
-          // Subtle warm ochre wash on directly sunlit slopes
-          out[idx] = 232;
-          out[idx + 1] = goldenWarm ? 168 : 182;
-          out[idx + 2] = goldenWarm ? 42 : 66;
-          out[idx + 3] = goldenWarm ? 34 : 18;
-        }
-      }
-    }
-
-    ctx.putImageData(img, 0, 0);
-    refreshCanvasSource(grid);
-  }
-
-  function evaluateTrailSun(detail, grid, sunPos) {
-    if (!detail || !Array.isArray(detail.track) || detail.track.length < 2 || !grid) {
-      return { litRatio: null, segmentsGeoJSON: { type: "FeatureCollection", features: [] } };
-    }
-    if (sunPos.altitudeRad <= 0.008) {
-      return {
-        litRatio: 0,
-        segmentsGeoJSON: {
-          type: "FeatureCollection",
-          features: [
-            {
-              type: "Feature",
-              properties: { lit: 0 },
-              geometry: {
-                type: "LineString",
-                coordinates: detail.track.map((p) => [p[0], p[1]]),
-              },
-            },
-          ],
-        },
-      };
-    }
-
+    const stride = Math.max(1, Math.floor(track.length / 45));
+    let lit = 0;
+    let total = 0;
     const S = grid.size;
-    const sunDirX = Math.sin(sunPos.azimuthRad);
-    const sunDirY = -Math.cos(sunPos.azimuthRad);
-    const tanAlt = Math.tan(sunPos.altitudeRad);
-    const meterPerStep = Math.hypot(sunDirX * grid.mPerPxX, sunDirY * grid.mPerPxY);
-
-    const track = detail.track;
-    const stride = Math.max(1, Math.floor(track.length / 75));
-    const litFlags = new Array(track.length).fill(1);
-    let litCount = 0;
-    let totalSamples = 0;
-
     for (let i = 0; i < track.length; i += stride) {
-      const [lon, lat] = track[i];
-      const gx = ((lon - grid.west) / (grid.east - grid.west)) * (S - 1);
-      const gy = ((grid.north - lat) / (grid.north - grid.south)) * (S - 1);
-      const f = computeShadowFactorAt(grid, gx, gy, sunDirX, sunDirY, tanAlt, meterPerStep);
-      const isLit = f >= 0.45 ? 1 : 0;
-      litCount += isLit;
-      totalSamples++;
-      for (let k = i; k < Math.min(track.length, i + stride); k++) {
-        litFlags[k] = isLit;
-      }
+      const [tlon, tlat] = track[i];
+      const gx = ((tlon - grid.west) / (grid.east - grid.west)) * (S - 1);
+      const gy = ((grid.north - tlat) / (grid.north - grid.south)) * (S - 1);
+      if (computeShadowFactorAt(grid, gx, gy, sunDirX, sunDirY, tanAlt, meterPerStep) >= 0.42) lit++;
+      total++;
     }
-
-    const features = [];
-    let segStart = 0;
-    for (let i = 1; i < track.length; i++) {
-      if (litFlags[i] !== litFlags[segStart]) {
-        features.push({
-          type: "Feature",
-          properties: { lit: litFlags[segStart] },
-          geometry: {
-            type: "LineString",
-            coordinates: track.slice(segStart, i + 1).map((p) => [p[0], p[1]]),
-          },
-        });
-        segStart = i;
-      }
-    }
-    features.push({
-      type: "Feature",
-      properties: { lit: litFlags[segStart] },
-      geometry: {
-        type: "LineString",
-        coordinates: track.slice(segStart).map((p) => [p[0], p[1]]),
-      },
-    });
-
-    return {
-      litRatio: totalSamples > 0 ? litCount / totalSamples : null,
-      segmentsGeoJSON: { type: "FeatureCollection", features },
-    };
+    return { pct: total > 0 ? Math.round((lit / total) * 100) : 0, isNight: false };
   }
 
-  function computeHourlySunProfile(detail, grid, dateStr, range) {
-    const slots = [];
-    const start = Math.floor(range.sunriseMin / 30) * 30;
-    const end = Math.ceil(range.sunsetMin / 30) * 30;
-    const center = getActiveCenter();
-    const S = grid.size;
-
-    for (let m = start; m <= end; m += 30) {
-      const sunPos = getSunPosition(makeLocalDate(dateStr, m), center.lat, center.lon);
-      let ratio = 0;
-      if (sunPos.altitudeRad > 0.008) {
-        const sunDirX = Math.sin(sunPos.azimuthRad);
-        const sunDirY = -Math.cos(sunPos.azimuthRad);
-        const tanAlt = Math.tan(sunPos.altitudeRad);
-        const meterPerStep = Math.hypot(sunDirX * grid.mPerPxX, sunDirY * grid.mPerPxY);
-
-        if (detail && Array.isArray(detail.track) && detail.track.length > 1) {
-          const track = detail.track;
-          const stride = Math.max(1, Math.floor(track.length / 26));
-          let lit = 0;
-          let tot = 0;
-          for (let i = 0; i < track.length; i += stride) {
-            const [lon, lat] = track[i];
-            const gx = ((lon - grid.west) / (grid.east - grid.west)) * (S - 1);
-            const gy = ((grid.north - lat) / (grid.north - grid.south)) * (S - 1);
-            if (computeShadowFactorAt(grid, gx, gy, sunDirX, sunDirY, tanAlt, meterPerStep) >= 0.45) {
-              lit++;
-            }
-            tot++;
-          }
-          ratio = tot > 0 ? lit / tot : 0;
-        } else {
-          // Sample center area sun exposure
-          const cx = S / 2;
-          const cy = S / 2;
-          ratio = computeShadowFactorAt(grid, cx, cy, sunDirX, sunDirY, tanAlt, meterPerStep);
-        }
-      }
-      slots.push({ mins: m, ratio });
+  async function updateHikeSunEstimate(hike) {
+    if (!hike) return;
+    if (els.openShademapDetail) {
+      els.openShademapDetail.href = buildShadeMapUrl(hike.bounds, state.sunDateStr, state.sunMinutes);
     }
-    state.sunHourlyProfile = slots;
-    renderHourlyBar();
+
+    const lat = (hike.bounds[1] + hike.bounds[3]) / 2;
+    const lon = (hike.bounds[0] + hike.bounds[2]) / 2;
+    const range = getSunDayRange(state.sunDateStr, lat, lon);
+    if (els.detailSunDaylight) {
+      els.detailSunDaylight.textContent = `Alba ${minsToTimeStr(range.sunriseMin)} · Tramonto ${minsToTimeStr(range.sunsetMin)}`;
+    }
+    if (els.detailSunPill) els.detailSunPill.textContent = "Calcolo…";
+
+    const token = ++state.sunCalcToken;
+    try {
+      const grid = await fetchDemGridForBounds(hike.bounds);
+      if (token !== state.sunCalcToken || state.selectedId !== hike.id) return;
+
+      const cur = estimateTrailSunPct(hike, grid, state.sunDateStr, state.sunMinutes);
+      if (els.detailSunPill) {
+        els.detailSunPill.textContent = cur.isNight ? "Notte" : `~${cur.pct}% al sole`;
+      }
+      if (els.detailSunFill) {
+        els.detailSunFill.style.width = `${cur.isNight ? 0 : cur.pct}%`;
+      }
+
+      const slots = [570, 750, 930]; // 09:30, 12:30, 15:30
+      if (els.detailSunSlots) {
+        els.detailSunSlots.innerHTML = slots
+          .map((m) => {
+            const r = estimateTrailSunPct(hike, grid, state.sunDateStr, m);
+            return `<span class="sun-slot-chip">${minsToTimeStr(m)} <strong>${r.isNight ? "—" : `~${r.pct}%`}</strong></span>`;
+          })
+          .join("");
+      }
+    } catch (e) {
+      if (token !== state.sunCalcToken) return;
+      if (els.detailSunPill) els.detailSunPill.textContent = "Stima offline";
+      if (els.detailSunSlots) els.detailSunSlots.innerHTML = "";
+    }
   }
 
-  function renderHourlyBar() {
-    if (!els.sunHourlyBar) return;
-    const slots = state.sunHourlyProfile;
-    if (!slots.length) {
-      els.sunHourlyBar.innerHTML = "";
+  /* =========================================================
+     CUSTOM MAP ICONS: HOLLOW TRIANGLES & YELLOW HOUSES
+     ========================================================= */
+  function createHollowTriangleImage(strokeColor) {
+    const size = 36;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
+
+    ctx.beginPath();
+    ctx.moveTo(18, 4.5);
+    ctx.lineTo(31.5, 29.5);
+    ctx.lineTo(4.5, 29.5);
+    ctx.closePath();
+
+    // Dark outer casing for high contrast on topo & satellite maps
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 6.8;
+    ctx.strokeStyle = "#080807";
+    ctx.stroke();
+
+    // Thick colored border, transparent inside
+    ctx.lineWidth = 3.8;
+    ctx.strokeStyle = strokeColor;
+    ctx.stroke();
+
+    return ctx.getImageData(0, 0, size, size);
+  }
+
+  function createHutImage(isBivacco) {
+    const size = 28;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
+    const fill = isBivacco ? "#f0c05a" : "#e0a42f";
+
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    if (isBivacco) {
+      // Compact A-frame bivouac
+      ctx.beginPath();
+      ctx.moveTo(14, 4);
+      ctx.lineTo(24, 23);
+      ctx.lineTo(4, 23);
+      ctx.closePath();
+      ctx.lineWidth = 3.6;
+      ctx.strokeStyle = "#080807";
+      ctx.stroke();
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(11.5, 23);
+      ctx.lineTo(14, 14.5);
+      ctx.lineTo(16.5, 23);
+      ctx.closePath();
+      ctx.fillStyle = "#0e0d0b";
+      ctx.fill();
+    } else {
+      // Classic pitched-roof yellow house (rifugio)
+      ctx.beginPath();
+      ctx.moveTo(3, 13.5);
+      ctx.lineTo(14, 4);
+      ctx.lineTo(25, 13.5);
+      ctx.lineTo(22.5, 13.5);
+      ctx.lineTo(22.5, 24);
+      ctx.lineTo(5.5, 24);
+      ctx.lineTo(5.5, 13.5);
+      ctx.closePath();
+      ctx.lineWidth = 3.4;
+      ctx.strokeStyle = "#080807";
+      ctx.stroke();
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      // Tiny dark doorway
+      ctx.fillStyle = "#0e0d0b";
+      ctx.fillRect(11.8, 16.5, 4.4, 7.5);
+    }
+
+    return ctx.getImageData(0, 0, size, size);
+  }
+
+  /* =========================================================
+     TRACK FLY-THROUGH ANIMATION
+     ========================================================= */
+  function prepareTrackAnimation(detail) {
+    stopTrackAnimation();
+    if (!detail || !Array.isArray(detail.track) || detail.track.length < 2) {
+      state.trackData = null;
+      els.trackDock.classList.add("hidden");
       return;
     }
-    els.sunHourlyBar.innerHTML = slots
-      .map((s, idx) => {
-        const pct = Math.round(s.ratio * 100);
-        // Dark shadow charcoal (#22201b) -> rich ochre (#e0a42f)
-        const r = Math.round(34 + s.ratio * (224 - 34));
-        const g = Math.round(32 + s.ratio * (164 - 32));
-        const b = Math.round(27 + s.ratio * (47 - 27));
-        const isActive = Math.abs(state.sunMinutes - s.mins) <= 15;
-        return `<button type="button" class="sun-hour-seg ${isActive ? "active-slot" : ""}" data-slot-idx="${idx}" style="background:rgb(${r},${g},${b})" title="${minsToTimeStr(s.mins)} · ${pct}% sole" aria-label="${minsToTimeStr(s.mins)} ${pct}% sole"></button>`;
-      })
-      .join("");
+
+    const pts = detail.track;
+    const cumKm = [0];
+    for (let i = 1; i < pts.length; i++) {
+      cumKm.push(cumKm[i - 1] + haversineKm(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]));
+    }
+    const totalKm = cumKm[cumKm.length - 1] || 0.1;
+
+    state.trackData = { pts, cumKm, totalKm };
+    state.trackProgress = 0;
+
+    if (els.trackDockTitle) els.trackDockTitle.textContent = detail.titolo;
+    if (els.trackTotalLbl) els.trackTotalLbl.textContent = `${totalKm.toFixed(1)} km`;
+    if (els.trackSlider) els.trackSlider.value = "0";
+    els.trackDock.classList.remove("hidden");
+
+    updateTrackAnimVisuals(0, false);
   }
 
-  function syncSunInputsUi() {
-    const timeStr = minsToTimeStr(state.sunMinutes);
-    if (els.sunDateDetail && els.sunDateDetail.value !== state.sunDateStr) {
-      els.sunDateDetail.value = state.sunDateStr;
+  function hideTrackDock() {
+    stopTrackAnimation();
+    state.trackData = null;
+    els.trackDock.classList.add("hidden");
+    if (state.map) {
+      const lineSrc = state.map.getSource("track-anim-source");
+      const headSrc = state.map.getSource("track-anim-head-source");
+      if (lineSrc) lineSrc.setData({ type: "FeatureCollection", features: [] });
+      if (headSrc) headSrc.setData({ type: "FeatureCollection", features: [] });
     }
-    if (els.sunDateDock && els.sunDateDock.value !== state.sunDateStr) {
-      els.sunDateDock.value = state.sunDateStr;
-    }
-    if (els.sunTimeDetail && els.sunTimeDetail.value !== timeStr) {
-      els.sunTimeDetail.value = timeStr;
-    }
-    if (els.sunClockReadout) {
-      els.sunClockReadout.textContent = timeStr;
-    }
-    if (els.sunTimeSlider) {
-      els.sunTimeSlider.value = String(Math.round(state.sunMinutes));
-    }
-    if (els.sunMiniReadout) {
-      const [y, m, d] = state.sunDateStr.split("-");
-      els.sunMiniReadout.textContent = `${d}/${m} · ${timeStr}`;
-    }
-    updateShadeMapLinks();
   }
 
-  function updateSunRangeForDate() {
-    const center = getActiveCenter();
-    const range = getSunDayRange(state.sunDateStr, center.lat, center.lon);
-    state.sunRange = range;
-    const minVal = Math.max(0, range.sunriseMin - 30);
-    const maxVal = Math.min(1435, range.sunsetMin + 30);
-    if (els.sunTimeSlider) {
-      els.sunTimeSlider.min = String(minVal);
-      els.sunTimeSlider.max = String(maxVal);
-    }
-    if (els.sunSunriseLbl) els.sunSunriseLbl.textContent = `Alba ${minsToTimeStr(range.sunriseMin)}`;
-    if (els.sunNoonLbl) els.sunNoonLbl.textContent = `Mezz. ${minsToTimeStr(range.noonMin)}`;
-    if (els.sunSunsetLbl) els.sunSunsetLbl.textContent = `Tramonto ${minsToTimeStr(range.sunsetMin)}`;
+  function interpolateTrackAt(progress) {
+    const td = state.trackData;
+    if (!td) return null;
+    const targetKm = Math.max(0, Math.min(1, progress)) * td.totalKm;
+    const { pts, cumKm } = td;
+
+    let idx = 0;
+    while (idx < cumKm.length - 2 && cumKm[idx + 1] < targetKm) idx++;
+    const segLen = Math.max(1e-6, cumKm[idx + 1] - cumKm[idx]);
+    const t = Math.max(0, Math.min(1, (targetKm - cumKm[idx]) / segLen));
+
+    const p0 = pts[idx];
+    const p1 = pts[idx + 1];
+    const lon = p0[0] + (p1[0] - p0[0]) * t;
+    const lat = p0[1] + (p1[1] - p0[1]) * t;
+    const ele = p0.length >= 3 && p1.length >= 3 ? p0[2] + (p1[2] - p0[2]) * t : null;
+
+    // Bearing toward lookahead point
+    const lookIdx = Math.min(pts.length - 1, idx + 3);
+    const pl = pts[lookIdx];
+    const dLon = ((pl[0] - lon) * Math.PI) / 180;
+    const rLat1 = (lat * Math.PI) / 180;
+    const rLat2 = (pl[1] * Math.PI) / 180;
+    const y = Math.sin(dLon) * Math.cos(rLat2);
+    const x = Math.cos(rLat1) * Math.sin(rLat2) - Math.sin(rLat1) * Math.cos(rLat2) * Math.cos(dLon);
+    const bearing = (Math.atan2(y, x) * 180) / Math.PI;
+
+    const partialCoords = pts.slice(0, idx + 1).map((p) => [p[0], p[1]]);
+    partialCoords.push([lon, lat]);
+
+    return { lon, lat, ele, distKm: targetKm, bearing, partialCoords };
   }
 
-  function applySunFrameNow() {
-    const center = getActiveCenter();
-    const sunPos = getSunPosition(makeLocalDate(state.sunDateStr, state.sunMinutes), center.lat, center.lon);
-    updateHillshadeForSun(sunPos);
+  function updateTrackAnimVisuals(progress, allowCameraFollow) {
+    const sample = interpolateTrackAt(progress);
+    if (!sample || !state.map) return;
 
-    if (state.demGrid) {
-      renderShadowFrame(state.demGrid, sunPos);
-
-      if (state.selectedDetail) {
-        const res = evaluateTrailSun(state.selectedDetail, state.demGrid, sunPos);
-        const litSrc = state.map && state.map.getSource("selected-track-sun-source");
-        if (litSrc) litSrc.setData(res.segmentsGeoJSON);
-
-        if (sunPos.altitudeDeg <= 0) {
-          const msg = "Notte · Sole sotto l'orizzonte";
-          if (els.sunExposurePill) els.sunExposurePill.textContent = msg;
-          if (els.detailSunPill) els.detailSunPill.textContent = "Notte";
-        } else {
-          const pct = res.litRatio != null ? Math.round(res.litRatio * 100) : 0;
-          const label = `${pct}% al sole · ${sunPos.compassLabel} ${Math.round(sunPos.altitudeDeg)}°`;
-          if (els.sunExposurePill) els.sunExposurePill.textContent = label;
-          if (els.detailSunPill) els.detailSunPill.textContent = `${pct}% sole`;
-        }
-      } else {
-        const msg =
-          sunPos.altitudeDeg <= 0
-            ? "Notte · Sole sotto l'orizzonte"
-            : `Sole a ${sunPos.compassLabel} · alt. ${Math.round(sunPos.altitudeDeg)}°`;
-        if (els.sunExposurePill) els.sunExposurePill.textContent = msg;
-      }
+    const lineSrc = state.map.getSource("track-anim-source");
+    const headSrc = state.map.getSource("track-anim-head-source");
+    if (lineSrc) {
+      lineSrc.setData({
+        type: "FeatureCollection",
+        features: sample.partialCoords.length >= 2
+          ? [{ type: "Feature", geometry: { type: "LineString", coordinates: sample.partialCoords } }]
+          : [],
+      });
     }
-
-    // Highlight active hourly slot without rebuilding DOM every frame
-    if (els.sunHourlyBar && state.sunHourlyProfile.length) {
-      const segs = els.sunHourlyBar.querySelectorAll(".sun-hour-seg");
-      segs.forEach((seg, idx) => {
-        const slot = state.sunHourlyProfile[idx];
-        if (slot) {
-          seg.classList.toggle("active-slot", Math.abs(state.sunMinutes - slot.mins) <= 15);
-        }
+    if (headSrc) {
+      headSrc.setData({
+        type: "FeatureCollection",
+        features: [{ type: "Feature", geometry: { type: "Point", coordinates: [sample.lon, sample.lat] } }],
       });
     }
 
-    syncSunInputsUi();
+    const eleStr = sample.ele != null ? `${Math.round(sample.ele)} m` : "— m";
+    if (els.trackDockReadout) {
+      els.trackDockReadout.textContent = `${sample.distKm.toFixed(1).replace(".", ",")} km · ${eleStr}`;
+    }
+    if (els.trackSlider) {
+      els.trackSlider.value = String(Math.round(progress * 1000));
+    }
+
+    if (allowCameraFollow && state.trackFollow) {
+      const now = performance.now();
+      if (now - state.trackLastCamTs > 90) {
+        state.trackLastCamTs = now;
+        state.map.easeTo({
+          center: [sample.lon, sample.lat],
+          duration: 180,
+          easing: (t) => t,
+        });
+      }
+    }
   }
 
-  function updateSunPlayUi() {
-    if (els.sunPlayIcon) {
-      els.sunPlayIcon.innerHTML = state.sunPlaying ? ICONS.pause : ICONS.play;
-    }
-    if (els.sunPlayBtn) {
-      els.sunPlayBtn.setAttribute("aria-label", state.sunPlaying ? "Metti in pausa" : "Avvia animazione sole");
+  function updateTrackPlayUi() {
+    if (els.trackPlayIcon) {
+      els.trackPlayIcon.innerHTML = state.trackPlaying ? ICONS.pause : ICONS.play;
     }
   }
 
-  function stopSunAnimation() {
-    state.sunPlaying = false;
-    if (state.sunRafId) {
-      cancelAnimationFrame(state.sunRafId);
-      state.sunRafId = null;
+  function stopTrackAnimation() {
+    state.trackPlaying = false;
+    if (state.trackRafId) {
+      cancelAnimationFrame(state.trackRafId);
+      state.trackRafId = null;
     }
-    updateSunPlayUi();
+    updateTrackPlayUi();
   }
 
-  function startSunAnimation() {
-    if (!state.sunMode) return;
-    if (state.sunPlaying) return;
-    state.sunPlaying = true;
-    state.sunSimFloatMins = state.sunMinutes;
-    state.sunLastFrameTs = performance.now();
-    updateSunPlayUi();
+  function startTrackAnimation() {
+    if (!state.trackData) return;
+    if (state.trackPlaying) return;
 
-    const startMin = Math.max(0, state.sunRange.sunriseMin - 20);
-    const endMin = Math.min(1435, state.sunRange.sunsetMin + 20);
+    if (state.trackProgress >= 0.995) state.trackProgress = 0;
+    state.trackPlaying = true;
+    state.trackLastTs = performance.now();
+    updateTrackPlayUi();
 
-    // If user is outside daylight, jump smoothly to sunrise
-    if (state.sunSimFloatMins >= endMin || state.sunSimFloatMins < startMin) {
-      state.sunSimFloatMins = startMin;
-    }
-
+    // Base duration: 18 seconds for full trail at 1x
+    const baseSec = 18;
     const tick = (now) => {
-      if (!state.sunPlaying) return;
-      const dt = Math.min(0.1, (now - state.sunLastFrameTs) / 1000);
-      state.sunLastFrameTs = now;
+      if (!state.trackPlaying) return;
+      const dt = Math.min(0.1, (now - state.trackLastTs) / 1000);
+      state.trackLastTs = now;
 
-      // 85 sim-minutes per second at 1x, 170 at 2x
-      state.sunSimFloatMins += dt * 85 * state.sunSpeed;
-      if (state.sunSimFloatMins > endMin) {
-        state.sunSimFloatMins = startMin;
+      state.trackProgress += (dt * state.trackSpeed) / baseSec;
+      if (state.trackProgress >= 1) {
+        state.trackProgress = 1;
+        updateTrackAnimVisuals(1, true);
+        stopTrackAnimation();
+        return;
       }
-      state.sunMinutes = Math.round(state.sunSimFloatMins / 5) * 5;
-      applySunFrameNow();
-      state.sunRafId = requestAnimationFrame(tick);
+      updateTrackAnimVisuals(state.trackProgress, true);
+      state.trackRafId = requestAnimationFrame(tick);
     };
-    state.sunRafId = requestAnimationFrame(tick);
+    state.trackRafId = requestAnimationFrame(tick);
   }
 
-  async function enterSunMode({ autoPlay = false, closeDrawerOnEnter = true } = {}) {
-    state.sunMode = true;
-    els.sunDockMini.classList.add("hidden");
-    els.sunDockExpanded.classList.remove("hidden");
+  /* =========================================================
+     GPX 1.1 EXPORT
+     ========================================================= */
+  function exportHikeGpx(hike) {
+    if (!hike || !Array.isArray(hike.track) || hike.track.length < 2) return;
+    const title = escXml(hike.titolo || hike.id);
+    const desc = escXml(hike.introduzione || "");
+    const wptsXml = (hike.waypoints || [])
+      .map((wp) => {
+        const eleXml = wp.ele != null ? `<ele>${Number(wp.ele)}</ele>` : "";
+        return `  <wpt lat="${wp.lat}" lon="${wp.lon}">${eleXml}<name>${escXml(wp.name)}</name></wpt>`;
+      })
+      .join("\n");
 
-    if (closeDrawerOnEnter) {
-      setDrawerOpen(false);
-    }
+    const trkptsXml = hike.track
+      .map((pt) => {
+        const eleXml = pt.length >= 3 && pt[2] != null ? `<ele>${pt[2]}</ele>` : "";
+        return `      <trkpt lat="${pt[1]}" lon="${pt[0]}">${eleXml}</trkpt>`;
+      })
+      .join("\n");
 
-    if (els.sunDockTitle) {
-      els.sunDockTitle.textContent = state.selectedDetail ? state.selectedDetail.titolo : "Sole & Ombre 3D";
-    }
-    if (els.sunExposurePill) {
-      els.sunExposurePill.textContent = "Caricamento rilievo 3D…";
-    }
+    const gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Sentieri &amp; Sole" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>${title}</name>
+    <desc>${desc}</desc>
+  </metadata>
+${wptsXml ? wptsXml + "\n" : ""}  <trk>
+    <name>${title}</name>
+    <trkseg>
+${trkptsXml}
+    </trkseg>
+  </trk>
+</gpx>`;
 
-    updateSunRangeForDate();
-    syncSunInputsUi();
-
-    if (state.selectedDetail) {
-      flyToHike(state.selectedDetail);
-    }
-
-    if (state.map && state.map.getLayer("tracks-selected-line")) {
-      state.map.setLayoutProperty("tracks-selected-line", "visibility", "none");
-    }
-    if (state.map && state.map.getLayer("tracks-selected-sun-line")) {
-      state.map.setLayoutProperty("tracks-selected-sun-line", "visibility", "visible");
-    }
-
-    state.sunLoading = true;
-    try {
-      const bounds = getActiveSunBounds();
-      await ensureDemGridForBounds(bounds);
-      state.sunLoading = false;
-      computeHourlySunProfile(state.selectedDetail, state.demGrid, state.sunDateStr, state.sunRange);
-      applySunFrameNow();
-      if (autoPlay) {
-        startSunAnimation();
-      }
-    } catch (err) {
-      state.sunLoading = false;
-      if (els.sunExposurePill) {
-        els.sunExposurePill.textContent = "Rilievo ombre non disponibile offline";
-      }
-      // Fallback: still animate MapLibre hillshade illumination direction
-      if (autoPlay) {
-        startSunAnimation();
-      }
-    }
-  }
-
-  function exitSunMode() {
-    stopSunAnimation();
-    state.sunMode = false;
-    els.sunDockExpanded.classList.add("hidden");
-    els.sunDockMini.classList.remove("hidden");
-
-    if (state.map) {
-      if (state.map.getLayer("layer-shadow")) {
-        state.map.setLayoutProperty("layer-shadow", "visibility", "none");
-      }
-      if (state.map.getLayer("tracks-selected-sun-line")) {
-        state.map.setLayoutProperty("tracks-selected-sun-line", "visibility", "none");
-      }
-      if (state.map.getLayer("tracks-selected-line")) {
-        state.map.setLayoutProperty("tracks-selected-line", "visibility", "visible");
-      }
-      const src = state.map.getSource("shadow-source");
-      if (src && typeof src.pause === "function") {
-        src.pause();
-        state.canvasSourcePlaying = false;
-      }
-    }
-    updateHillshadeForSun(null);
-    syncSunInputsUi();
+    const blob = new Blob([gpx], { type: "application/gpx+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${hike.id || "escursione"}.gpx`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   /* =========================================================
@@ -3154,6 +3443,23 @@ html, body {
     return { type: "FeatureCollection", features };
   }
 
+  function buildRifugiGeoJSON() {
+    return {
+      type: "FeatureCollection",
+      features: (state.rifugi || []).map((r) => ({
+        type: "Feature",
+        properties: {
+          name: r.name,
+          ele: r.ele || "",
+          zona: r.zona || "Lombardia",
+          type: r.type || "rifugio",
+          diska_url: r.diska_url || "https://www.diska.it/",
+        },
+        geometry: { type: "Point", coordinates: [r.lon, r.lat] },
+      })),
+    };
+  }
+
   function buildSelectedTrackGeoJSON(detail) {
     if (!detail || !Array.isArray(detail.track) || detail.track.length < 2) {
       return { type: "FeatureCollection", features: [] };
@@ -3164,36 +3470,28 @@ html, body {
         {
           type: "Feature",
           properties: { id: detail.id },
-          geometry: {
-            type: "LineString",
-            coordinates: detail.track.map((pt) => [pt[0], pt[1]]),
-          },
+          geometry: { type: "LineString", coordinates: detail.track.map((pt) => [pt[0], pt[1]]) },
         },
       ],
     };
   }
 
   /* =========================================================
-     SLOPE PROTOCOL (FATMAP-style)
+     SLOPE PROTOCOL
      ========================================================= */
   function registerSlopeProtocol() {
     maplibregl.addProtocol("slope", async (params, abortController) => {
       const m = params.url.match(/^slope:\/\/(\d+)\/(\d+)\/(\d+)/);
       if (!m) throw new Error(`Invalid slope tile URL: ${params.url}`);
-      const z = Number(m[1]);
-      const x = Number(m[2]);
-      const y = Number(m[3]);
+      const z = Number(m[1]), x = Number(m[2]), y = Number(m[3]);
       const demUrl = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
-
       const resp = await fetch(demUrl, { signal: abortController.signal, mode: "cors" });
       if (!resp.ok) throw new Error(`DEM HTTP ${resp.status}`);
       const blob = await resp.blob();
       const bmp = await createImageBitmap(blob);
-
       const size = 256;
       const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
+      canvas.width = size; canvas.height = size;
       const ctx = canvas.getContext("2d");
       ctx.drawImage(bmp, 0, 0, size, size);
       bmp.close();
@@ -3207,48 +3505,29 @@ html, body {
 
       const n = Math.pow(2, z);
       const latRad = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n)));
-      const mPerPx = (156543.03392 * Math.cos(latRad)) / n;
-      const denom = 8 * mPerPx;
+      const denom = 8 * ((156543.03392 * Math.cos(latRad)) / n);
       const rad2deg = 180 / Math.PI;
-
       const outImg = ctx.createImageData(size, size);
       const out = outImg.data;
       const getH = (cx, cy) => elev[Math.max(0, Math.min(255, cy)) * size + Math.max(0, Math.min(255, cx))];
 
       for (let py = 0; py < size; py++) {
         for (let px = 0; px < size; px++) {
-          const a = getH(px - 1, py - 1);
-          const b = getH(px, py - 1);
-          const c = getH(px + 1, py - 1);
-          const d = getH(px - 1, py);
-          const f = getH(px + 1, py);
-          const g = getH(px - 1, py + 1);
-          const h = getH(px, py + 1);
-          const i = getH(px + 1, py + 1);
-
-          const dzdx = (c + 2 * f + i - (a + 2 * d + g)) / denom;
-          const dzdy = (g + 2 * h + i - (a + 2 * b + c)) / denom;
-          const deg = Math.atan(Math.hypot(dzdx, dzdy)) * rad2deg;
-
+          const a = getH(px - 1, py - 1), b = getH(px, py - 1), c = getH(px + 1, py - 1);
+          const d = getH(px - 1, py), f = getH(px + 1, py);
+          const g = getH(px - 1, py + 1), h = getH(px, py + 1), i = getH(px + 1, py + 1);
+          const deg = Math.atan(Math.hypot((c + 2 * f + i - (a + 2 * d + g)) / denom, (g + 2 * h + i - (a + 2 * b + c)) / denom)) * rad2deg;
           const idx = (py * size + px) * 4;
-          if (deg < 30) {
-            out[idx + 3] = 0;
-          } else if (deg < 35) {
-            out[idx] = 250; out[idx + 1] = 204; out[idx + 2] = 21; out[idx + 3] = 150;
-          } else if (deg < 40) {
-            out[idx] = 249; out[idx + 1] = 115; out[idx + 2] = 22; out[idx + 3] = 175;
-          } else if (deg < 45) {
-            out[idx] = 220; out[idx + 1] = 38; out[idx + 2] = 38; out[idx + 3] = 195;
-          } else {
-            out[idx] = 147; out[idx + 1] = 51; out[idx + 2] = 234; out[idx + 3] = 210;
-          }
+          if (deg < 30) out[idx + 3] = 0;
+          else if (deg < 35) { out[idx] = 250; out[idx + 1] = 204; out[idx + 2] = 21; out[idx + 3] = 150; }
+          else if (deg < 40) { out[idx] = 249; out[idx + 1] = 115; out[idx + 2] = 22; out[idx + 3] = 175; }
+          else if (deg < 45) { out[idx] = 220; out[idx + 1] = 38; out[idx + 2] = 38; out[idx + 3] = 195; }
+          else { out[idx] = 147; out[idx + 1] = 51; out[idx + 2] = 234; out[idx + 3] = 210; }
         }
       }
-
       ctx.putImageData(outImg, 0, 0);
       const outBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-      const arrayBuffer = await outBlob.arrayBuffer();
-      return { data: arrayBuffer };
+      return { data: await outBlob.arrayBuffer() };
     });
   }
 
@@ -3292,9 +3571,7 @@ html, body {
           },
           "base-satellite": {
             type: "raster",
-            tiles: [
-              "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-            ],
+            tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
             tileSize: 256,
             maxzoom: 18,
             attribution: "© Esri World Imagery",
@@ -3334,11 +3611,7 @@ html, body {
             type: "raster",
             source: "base-topo",
             layout: { visibility: "none" },
-            paint: {
-              "raster-saturation": -0.92,
-              "raster-brightness-min": 0.42,
-              "raster-contrast": -0.18,
-            },
+            paint: { "raster-saturation": -0.92, "raster-brightness-min": 0.42, "raster-contrast": -0.18 },
           },
           { id: "layer-osm", type: "raster", source: "base-osm", layout: { visibility: "none" } },
           {
@@ -3351,27 +3624,9 @@ html, body {
               "hillshade-highlight-color": "#f5efe0",
             },
           },
-          {
-            id: "layer-slope",
-            type: "raster",
-            source: "slope-overlay",
-            layout: { visibility: "none" },
-            paint: { "raster-opacity": 0.78 },
-          },
-          {
-            id: "layer-snow-pistes",
-            type: "raster",
-            source: "snow-pistes",
-            layout: { visibility: "none" },
-            paint: { "raster-opacity": 0.9 },
-          },
-          {
-            id: "layer-trails",
-            type: "raster",
-            source: "trails-overlay",
-            layout: { visibility: "visible" },
-            paint: { "raster-opacity": 0.8 },
-          },
+          { id: "layer-slope", type: "raster", source: "slope-overlay", layout: { visibility: "none" }, paint: { "raster-opacity": 0.78 } },
+          { id: "layer-snow-pistes", type: "raster", source: "snow-pistes", layout: { visibility: "none" }, paint: { "raster-opacity": 0.9 } },
+          { id: "layer-trails", type: "raster", source: "trails-overlay", layout: { visibility: "visible" }, paint: { "raster-opacity": 0.8 } },
         ],
         terrain: { source: "terrain-dem", exaggeration: state.exaggeration },
       },
@@ -3383,42 +3638,35 @@ html, body {
     state.hoverPopup = new maplibregl.Popup({
       closeButton: false,
       closeOnClick: false,
-      offset: 10,
+      offset: 12,
       maxWidth: "240px",
     });
 
-    map.on("load", () => {
-      // Drape real-time cast shadows right on the 3D terrain underneath trails & tracks
-      map.addSource("shadow-source", {
-        type: "canvas",
-        canvas: "shadow-canvas",
-        coordinates: [
-          [9.0, 46.1],
-          [9.8, 46.1],
-          [9.8, 45.6],
-          [9.0, 45.6],
-        ],
-        animate: false,
-      });
+    // Disable camera follow automatically when the user grabs the map
+    map.on("dragstart", () => {
+      if (state.trackFollow && state.trackPlaying) {
+        state.trackFollow = false;
+        els.trackFollowBtn.classList.remove("active");
+      }
+    });
 
-      map.addLayer(
-        {
-          id: "layer-shadow",
-          type: "raster",
-          source: "shadow-source",
-          layout: { visibility: "none" },
-          paint: { "raster-fade-duration": 0, "raster-opacity": 0.95 },
-        },
-        "layer-trails"
-      );
+    map.on("load", () => {
+      // Register hollow thick-bordered triangles for hikes
+      map.addImage("tri-T", createHollowTriangleImage("#99b88b"), { pixelRatio: 2 });
+      map.addImage("tri-E", createHollowTriangleImage("#e0a42f"), { pixelRatio: 2 });
+      map.addImage("tri-EE", createHollowTriangleImage("#cf7a5e"), { pixelRatio: 2 });
+      map.addImage("tri-EEA", createHollowTriangleImage("#b85c4a"), { pixelRatio: 2 });
+
+      // Register yellow house icons for rifugi & bivacchi
+      map.addImage("hut-rifugio", createHutImage(false), { pixelRatio: 2 });
+      map.addImage("hut-bivacco", createHutImage(true), { pixelRatio: 2 });
 
       map.addSource("tracks-source", { type: "geojson", data: buildOverviewTracksGeoJSON() });
       map.addSource("selected-track-source", { type: "geojson", data: buildSelectedTrackGeoJSON(state.selectedDetail) });
-      map.addSource("selected-track-sun-source", {
-        type: "geojson",
-        data: { type: "FeatureCollection", features: [] },
-      });
+      map.addSource("track-anim-source", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addSource("track-anim-head-source", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addSource("hike-points-source", { type: "geojson", data: buildOverviewPointsGeoJSON() });
+      map.addSource("rifugi-source", { type: "geojson", data: buildRifugiGeoJSON() });
 
       map.addLayer({
         id: "tracks-unselected",
@@ -3435,8 +3683,8 @@ html, body {
             "EEA", "#b85c4a",
             "#c68b1e",
           ],
-          "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.8, 11, 2.8],
-          "line-opacity": 0.6,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.6, 11, 2.7],
+          "line-opacity": 0.56,
         },
       });
 
@@ -3453,52 +3701,108 @@ html, body {
         type: "line",
         source: "selected-track-source",
         layout: { "line-join": "round", "line-cap": "round" },
-        paint: { "line-color": "#e0a42f", "line-width": 4.5, "line-opacity": 1 },
+        paint: { "line-color": "#9a732a", "line-width": 4.2, "line-opacity": 0.95 },
       });
 
+      // Glowing animated progress trail
       map.addLayer({
-        id: "tracks-selected-sun-line",
+        id: "track-anim-line",
         type: "line",
-        source: "selected-track-sun-source",
-        layout: { "line-join": "round", "line-cap": "round", visibility: "none" },
-        paint: {
-          "line-color": ["case", ["==", ["get", "lit"], 1], "#f4b93d", "#5f6878"],
-          "line-width": 5,
-          "line-opacity": 1,
+        source: "track-anim-source",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": "#f6c149", "line-width": 5.5, "line-opacity": 1 },
+      });
+
+      // Rifugi & Bivacchi (yellow houses, subtle minzoom)
+      map.addLayer({
+        id: "rifugi-layer",
+        type: "symbol",
+        source: "rifugi-source",
+        minzoom: 8.2,
+        layout: {
+          "icon-image": ["case", ["==", ["get", "type"], "bivacco"], "hut-bivacco", "hut-rifugio"],
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 8.2, 0.72, 12, 1.0],
+          "icon-allow-overlap": false,
+          "icon-ignore-placement": false,
+          visibility: state.showRifugi ? "visible" : "none",
         },
       });
 
+      // Hollow thick-bordered triangles for hike start points
       map.addLayer({
-        id: "hikes-circles",
-        type: "circle",
+        id: "hikes-triangles",
+        type: "symbol",
         source: "hike-points-source",
-        paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 4.5, 10, 6.5, 13, 8.5],
-          "circle-color": [
+        layout: {
+          "icon-image": [
             "match",
             ["get", "diff"],
-            "T", "#99b88b",
-            "E", "#e0a42f",
-            "EE", "#cf7a5e",
-            "EEA", "#b85c4a",
-            "#c68b1e",
+            "T", "tri-T",
+            "E", "tri-E",
+            "EE", "tri-EE",
+            "EEA", "tri-EEA",
+            "tri-E",
           ],
-          "circle-stroke-width": 1.8,
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 6, 0.56, 10, 0.78, 13, 0.95],
+          "icon-allow-overlap": true,
+        },
+      });
+
+      // Animated moving head dot
+      map.addLayer({
+        id: "track-anim-head-glow",
+        type: "circle",
+        source: "track-anim-head-source",
+        paint: { "circle-radius": 13, "circle-color": "#e0a42f", "circle-opacity": 0.32 },
+      });
+
+      map.addLayer({
+        id: "track-anim-head",
+        type: "circle",
+        source: "track-anim-head-source",
+        paint: {
+          "circle-radius": 6.5,
+          "circle-color": "#f6c149",
+          "circle-stroke-width": 2.5,
           "circle-stroke-color": "#080807",
         },
       });
 
-      const handleClick = (e) => {
+      const handleHikeClick = (e) => {
         const feat = e.features && e.features[0];
         if (feat && feat.properties && feat.properties.id) {
           selectHike(feat.properties.id);
         }
       };
 
-      map.on("click", "hikes-circles", handleClick);
-      map.on("click", "tracks-unselected", handleClick);
+      map.on("click", "hikes-triangles", handleHikeClick);
+      map.on("click", "tracks-unselected", handleHikeClick);
 
-      map.on("mouseenter", "hikes-circles", (e) => {
+      map.on("click", "rifugi-layer", (e) => {
+        const feat = e.features && e.features[0];
+        if (!feat) return;
+        const p = feat.properties;
+        const coords = feat.geometry.coordinates.slice();
+        const typeTxt = p.type === "bivacco" ? "Bivacco" : "Rifugio";
+        const eleTxt = p.ele ? ` · ${p.ele} m` : "";
+        const html = `
+          <div class="rifugio-popup">
+            <div class="rifugio-popup-type">${esc(typeTxt)}</div>
+            <div class="rifugio-popup-title">${esc(p.name)}</div>
+            <div class="rifugio-popup-meta">${esc(p.zona)}${esc(eleTxt)}</div>
+            <div class="rifugio-popup-links">
+              <a class="rifugio-link-main" href="${esc(p.diska_url)}" target="_blank" rel="noopener">Diska.it ↗</a>
+              <a class="rifugio-link-sec" href="${esc(mapsPlaceUrl(coords[1], coords[0]))}" target="_blank" rel="noopener">Maps ↗</a>
+            </div>
+          </div>
+        `;
+        new maplibregl.Popup({ offset: 14, maxWidth: "250px" }).setLngLat(coords).setHTML(html).addTo(map);
+      });
+
+      map.on("mouseenter", "rifugi-layer", () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "rifugi-layer", () => { map.getCanvas().style.cursor = ""; });
+
+      map.on("mouseenter", "hikes-triangles", (e) => {
         map.getCanvas().style.cursor = "pointer";
         const feat = e.features && e.features[0];
         if (!feat) return;
@@ -3517,17 +3821,13 @@ html, body {
           .addTo(map);
       });
 
-      map.on("mouseleave", "hikes-circles", () => {
+      map.on("mouseleave", "hikes-triangles", () => {
         map.getCanvas().style.cursor = "";
         state.hoverPopup.remove();
       });
 
-      map.on("mouseenter", "tracks-unselected", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-      map.on("mouseleave", "tracks-unselected", () => {
-        map.getCanvas().style.cursor = "";
-      });
+      map.on("mouseenter", "tracks-unselected", () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "tracks-unselected", () => { map.getCanvas().style.cursor = ""; });
 
       syncMapData();
       if (state.hikes.length > 0 && !state.selectedId) {
@@ -3542,12 +3842,12 @@ html, body {
     if (!state.map) return;
     const tracksSrc = state.map.getSource("tracks-source");
     if (tracksSrc) tracksSrc.setData(buildOverviewTracksGeoJSON());
-
     const ptsSrc = state.map.getSource("hike-points-source");
     if (ptsSrc) ptsSrc.setData(buildOverviewPointsGeoJSON());
-
     const selSrc = state.map.getSource("selected-track-source");
     if (selSrc) selSrc.setData(buildSelectedTrackGeoJSON(state.selectedDetail));
+    const rifSrc = state.map.getSource("rifugi-source");
+    if (rifSrc) rifSrc.setData(buildRifugiGeoJSON());
   }
 
   function clearMarkers(arr) {
@@ -3636,21 +3936,15 @@ html, body {
     const [minLon, minLat, maxLon, maxLat] = bounds;
     const canvas = state.map.getCanvas();
     const usableW = Math.max(200, canvas.clientWidth - (window.innerWidth > 900 && state.drawerOpen ? 360 : 80));
-    const usableH = Math.max(200, canvas.clientHeight - (state.sunMode ? 240 : 140));
+    const usableH = Math.max(200, canvas.clientHeight - (state.selectedDetail ? 190 : 120));
     const lonFrac = Math.max((maxLon - minLon) / 360, 1e-5);
     const latFrac = Math.max(Math.abs(latToMercY(minLat) - latToMercY(maxLat)), 1e-5);
-    const zLon = Math.log2(usableW / (512 * lonFrac));
-    const zLat = Math.log2(usableH / (512 * latFrac));
-    let zoom = Math.min(zLon, zLat);
+    let zoom = Math.min(Math.log2(usableW / (512 * lonFrac)), Math.log2(usableH / (512 * latFrac)));
     if (is3D) {
-      const elePullback = Math.min(0.45, (Math.max(0, avgEleM) / 3000) * 0.35);
-      zoom -= 0.42 + elePullback;
+      zoom -= 0.42 + Math.min(0.45, (Math.max(0, avgEleM) / 3000) * 0.35);
     }
     const cap = avgEleM > 1500 ? Math.min(maxZoomCap, 12.8) : maxZoomCap;
-    return {
-      center: [(minLon + maxLon) / 2, (minLat + maxLat) / 2],
-      zoom: Math.max(5.5, Math.min(zoom, cap)),
-    };
+    return { center: [(minLon + maxLon) / 2, (minLat + maxLat) / 2], zoom: Math.max(5.5, Math.min(zoom, cap)) };
   }
 
   function fitAllHikes(animate = true) {
@@ -3663,12 +3957,7 @@ html, body {
       maxLat = Math.max(maxLat, h.bounds[3]);
     });
     const cam = computeBoundsCamera([minLon, minLat, maxLon, maxLat], state.is3D, 750, 11.4);
-    const opts = {
-      center: cam.center,
-      zoom: cam.zoom,
-      pitch: state.is3D ? 48 : 0,
-      bearing: state.is3D ? -10 : 0,
-    };
+    const opts = { center: cam.center, zoom: cam.zoom, pitch: state.is3D ? 48 : 0, bearing: state.is3D ? -10 : 0 };
     if (animate) state.map.easeTo({ ...opts, duration: 850, essential: true });
     else state.map.jumpTo(opts);
   }
@@ -3688,43 +3977,120 @@ html, body {
   }
 
   /* =========================================================
-     UI RENDERING: CATEGORIES, CARDS, DETAIL, ELEVATION
+     FILTERS UI (6 PRIMARY + 6 SECONDARY + NON-LINEAR SLIDERS)
      ========================================================= */
-  function renderCategoryFilters() {
-    if (!els.categoryFilters) return;
-    els.clearCatsBtn.classList.toggle("hidden", state.selectedCats.size === 0);
+  function countActiveRanges() {
+    let n = 0;
+    if (state.driveMaxIdx < DRIVE_STOPS.length - 1) n++;
+    if (state.ascentMinIdx > 0 || state.ascentMaxIdx < ASCENT_STOPS.length - 1) n++;
+    if (state.distMinIdx > 0 || state.distMaxIdx < DIST_STOPS.length - 1) n++;
+    return n;
+  }
 
-    els.categoryFilters.innerHTML = state.categories
-      .map((cat) => {
-        const isActive = state.selectedCats.has(cat.id);
-        const svgIcon = ICONS[cat.icon] || ICONS.peak;
-        return `
-          <button
-            type="button"
-            class="cat-chip ${isActive ? "active" : ""}"
-            data-cat-id="${esc(cat.id)}"
-            title="${esc(cat.desc || cat.label)}"
-            aria-pressed="${isActive ? "true" : "false"}"
-          >
-            <div class="cat-chip-top">
-              ${svgIcon}
-              <span class="cat-count">${esc(cat.count)}</span>
-            </div>
-            <span class="cat-chip-label">${esc(cat.label)}</span>
-            ${cat.short ? `<span class="cat-chip-sub">${esc(cat.short)}</span>` : ""}
-          </button>
-        `;
-      })
-      .join("");
+  function updateFilterBadges() {
+    const extraCount = state.selectedExtraCats.size;
+    els.extraCatsBadge.textContent = String(extraCount);
+    els.extraCatsBadge.classList.toggle("hidden", extraCount === 0);
+
+    const rangeCount = countActiveRanges();
+    els.rangesBadge.textContent = String(rangeCount);
+    els.rangesBadge.classList.toggle("hidden", rangeCount === 0);
+
+    const anyActive = state.selectedCats.size > 0 || extraCount > 0 || rangeCount > 0;
+    els.clearCatsBtn.classList.toggle("hidden", !anyActive);
+  }
+
+  function renderCategoryFilters() {
+    if (els.categoryFilters) {
+      els.categoryFilters.innerHTML = state.categories
+        .map((cat) => {
+          const isActive = state.selectedCats.has(cat.id);
+          return `
+            <button type="button" class="cat-chip ${isActive ? "active" : ""}" data-cat-id="${esc(cat.id)}" title="${esc(cat.desc || cat.label)}" aria-pressed="${isActive}">
+              <div class="cat-chip-top">${ICONS[cat.icon] || ICONS.peak}<span class="cat-count">${esc(cat.count)}</span></div>
+              <span class="cat-chip-label">${esc(cat.label)}</span>
+              ${cat.short ? `<span class="cat-chip-sub">${esc(cat.short)}</span>` : ""}
+            </button>`;
+        })
+        .join("");
+    }
+
+    if (els.extraCategoryFilters) {
+      els.extraCategoryFilters.innerHTML = state.extraCategories
+        .map((cat) => {
+          const isActive = state.selectedExtraCats.has(cat.id);
+          return `
+            <button type="button" class="extra-cat-chip ${isActive ? "active" : ""}" data-extra-id="${esc(cat.id)}" title="${esc(cat.desc || cat.label)}" aria-pressed="${isActive}">
+              ${ICONS[cat.icon] || ICONS.peak}
+              <span class="extra-cat-label">${esc(cat.label)}</span>
+            </button>`;
+        })
+        .join("");
+    }
+
+    updateFilterBadges();
+  }
+
+  function syncRangeSlidersUi() {
+    // Drive time
+    const dVal = DRIVE_STOPS[state.driveMaxIdx];
+    els.driveSlider.value = String(state.driveMaxIdx);
+    els.driveVal.textContent = Number.isFinite(dVal) ? `≤ ${formatDriveStop(dVal)}` : "Tutti";
+
+    // Ascent dual-thumb
+    const aMin = ASCENT_STOPS[state.ascentMinIdx];
+    const aMax = ASCENT_STOPS[state.ascentMaxIdx];
+    const aMaxStop = ASCENT_STOPS.length - 1;
+    els.ascentMin.value = String(state.ascentMinIdx);
+    els.ascentMax.value = String(state.ascentMaxIdx);
+    els.ascentTrack.style.left = `${(state.ascentMinIdx / aMaxStop) * 100}%`;
+    els.ascentTrack.style.width = `${((state.ascentMaxIdx - state.ascentMinIdx) / aMaxStop) * 100}%`;
+    els.ascentVal.textContent =
+      state.ascentMinIdx === 0 && state.ascentMaxIdx === aMaxStop
+        ? "Tutti"
+        : `${formatAscentStop(aMin, false)} – ${formatAscentStop(aMax, true)}`;
+
+    // Distance dual-thumb
+    const kMin = DIST_STOPS[state.distMinIdx];
+    const kMax = DIST_STOPS[state.distMaxIdx];
+    const kMaxStop = DIST_STOPS.length - 1;
+    els.distMin.value = String(state.distMinIdx);
+    els.distMax.value = String(state.distMaxIdx);
+    els.distTrack.style.left = `${(state.distMinIdx / kMaxStop) * 100}%`;
+    els.distTrack.style.width = `${((state.distMaxIdx - state.distMinIdx) / kMaxStop) * 100}%`;
+    els.distVal.textContent =
+      state.distMinIdx === 0 && state.distMaxIdx === kMaxStop
+        ? "Tutti"
+        : `${formatDistStop(kMin)} – ${formatDistStop(kMax)}`;
+
+    updateFilterBadges();
   }
 
   function applyFilters() {
     const q = state.search.trim().toLowerCase();
-    const requiredCats = Array.from(state.selectedCats);
+    const reqCats = Array.from(state.selectedCats);
+    const reqExtra = Array.from(state.selectedExtraCats);
+    const driveCap = DRIVE_STOPS[state.driveMaxIdx];
+    const ascMin = ASCENT_STOPS[state.ascentMinIdx];
+    const ascMax = ASCENT_STOPS[state.ascentMaxIdx];
+    const distMin = DIST_STOPS[state.distMinIdx];
+    const distMax = DIST_STOPS[state.distMaxIdx];
+
     state.filteredHikes = state.hikes.filter((h) => {
-      if (requiredCats.length > 0) {
-        const tags = h.tags || [];
-        if (!requiredCats.every((c) => tags.includes(c))) return false;
+      if (reqCats.length > 0 && !reqCats.every((c) => (h.tags || []).includes(c))) return false;
+      if (reqExtra.length > 0 && !reqExtra.every((c) => (h.extra_tags || []).includes(c))) return false;
+
+      if (Number.isFinite(driveCap)) {
+        const dm = h.drive_min_macherio != null ? h.drive_min_macherio : 999;
+        if (dm > driveCap) return false;
+      }
+      if (ascMin > 0 || Number.isFinite(ascMax)) {
+        const a = h.ascent_m != null ? h.ascent_m : 0;
+        if (a < ascMin || a > ascMax) return false;
+      }
+      if (distMin > 0 || Number.isFinite(distMax)) {
+        const d = h.distance_km != null ? Number(h.distance_km) : 0;
+        if (d < distMin || d > distMax) return false;
       }
       if (q) {
         const hay = `${h.titolo} ${h.folder_name} ${h.zona} ${h.partenza}`.toLowerCase();
@@ -3732,6 +4098,7 @@ html, body {
       }
       return true;
     });
+
     renderHikeList(true);
     syncMapData();
   }
@@ -3740,7 +4107,7 @@ html, body {
     const selClass = h.id === state.selectedId ? "selected" : "";
     const dislivello = h.ascent_m != null ? `+${h.ascent_m} m` : "—";
     const quotaMax = h.ele_max_m != null ? `${h.ele_max_m} m` : "—";
-    const durataShort = h.durata ? h.durata.split(" se ")[0] : "—";
+    const durataShort = h.durata ? h.durata.split(" se ")[0].slice(0, 18) : "—";
 
     const rawTags = (h.tags || []).filter((id) => state.catMap.has(id));
     const prioritized = [
@@ -3752,8 +4119,7 @@ html, body {
       ? `<div class="card-tags">${prioritized
           .map((id) => {
             const cat = state.catMap.get(id);
-            const isMatch = state.selectedCats.has(id);
-            return `<span class="micro-tag ${isMatch ? "match" : ""}">${esc(cat.label)}</span>`;
+            return `<span class="micro-tag ${state.selectedCats.has(id) ? "match" : ""}">${esc(cat.label)}</span>`;
           })
           .join("")}</div>`
       : "";
@@ -3773,8 +4139,7 @@ html, body {
           <span>Max <strong>${esc(quotaMax)}</strong></span>
           <span>${esc(durataShort)}</span>
         </div>
-      </article>
-    `;
+      </article>`;
   }
 
   function bindCardEvents(container) {
@@ -3784,10 +4149,7 @@ html, body {
       const open = () => selectHike(card.dataset.id);
       card.addEventListener("click", open);
       card.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          open();
-        }
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
       });
     });
   }
@@ -3795,23 +4157,19 @@ html, body {
   function renderHikeList(reset = true) {
     const n = state.filteredHikes.length;
     els.resultsCount.textContent = `${formatIntIt(n)} ${n === 1 ? "giro" : "giri"}`;
-
     if (n === 0) {
       state.renderedCount = 0;
-      els.hikeList.innerHTML = `<div class="empty-state">Nessun giro trovato con questi filtri.<br>Prova a deselezionare una categoria.</div>`;
+      els.hikeList.innerHTML = `<div class="empty-state">Nessun giro trovato con questi filtri.<br>Prova ad allargare un intervallo o deselezionare una categoria.</div>`;
       return;
     }
-
     if (reset) {
       state.renderedCount = 0;
       els.hikeList.innerHTML = "";
       els.hikeList.scrollTop = 0;
     }
-
     if (state.renderedCount >= n) return;
     const nextEnd = Math.min(n, state.renderedCount + PAGE_SIZE);
-    const slice = state.filteredHikes.slice(state.renderedCount, nextEnd);
-    els.hikeList.insertAdjacentHTML("beforeend", slice.map(buildHikeCardHtml).join(""));
+    els.hikeList.insertAdjacentHTML("beforeend", state.filteredHikes.slice(state.renderedCount, nextEnd).map(buildHikeCardHtml).join(""));
     state.renderedCount = nextEnd;
     bindCardEvents(els.hikeList);
   }
@@ -3838,111 +4196,67 @@ html, body {
 
   function renderElevationProfile(hike) {
     const prof = hike.elevation_profile || [];
-    if (prof.length < 2) {
-      els.profileCard.classList.add("hidden");
-      return;
-    }
+    if (prof.length < 2) { els.profileCard.classList.add("hidden"); return; }
     els.profileCard.classList.remove("hidden");
     els.profileReadout.textContent = "Tocca il grafico";
 
-    const w = 300;
-    const h = 96;
+    const w = 300, h = 96;
     const pad = { top: 10, right: 10, bottom: 18, left: 36 };
     const plotW = w - pad.left - pad.right;
     const plotH = h - pad.top - pad.bottom;
-
     const maxDist = prof[prof.length - 1].dist_km || 1;
     const eles = prof.map((p) => p.ele_m);
     const minEle = Math.min(...eles);
     const maxEle = Math.max(...eles);
     const spanEle = Math.max(maxEle - minEle, 20);
-
     const xOf = (d) => pad.left + (d / maxDist) * plotW;
     const yOf = (e) => pad.top + (1 - (e - minEle) / spanEle) * plotH;
 
     const linePts = prof.map((p) => `${xOf(p.dist_km).toFixed(1)},${yOf(p.ele_m).toFixed(1)}`).join(" ");
-    const areaPath =
-      `M ${xOf(prof[0].dist_km).toFixed(1)},${(pad.top + plotH).toFixed(1)} ` +
+    const areaPath = `M ${xOf(prof[0].dist_km).toFixed(1)},${(pad.top + plotH).toFixed(1)} ` +
       prof.map((p) => `L ${xOf(p.dist_km).toFixed(1)},${yOf(p.ele_m).toFixed(1)}`).join(" ") +
       ` L ${xOf(maxDist).toFixed(1)},${(pad.top + plotH).toFixed(1)} Z`;
 
-    const midEle = Math.round((minEle + maxEle) / 2);
-
     els.elevationChart.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="eleGradOchre" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e0a42f" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#e0a42f" stop-opacity="0.03" />
-          </linearGradient>
-        </defs>
-        <line x1="${pad.left}" y1="${pad.top}" x2="${w - pad.right}" y2="${pad.top}" stroke="#272219" stroke-dasharray="3 3" />
-        <line x1="${pad.left}" y1="${pad.top + plotH / 2}" x2="${w - pad.right}" y2="${pad.top + plotH / 2}" stroke="#272219" stroke-dasharray="3 3" />
-        <line x1="${pad.left}" y1="${pad.top + plotH}" x2="${w - pad.right}" y2="${pad.top + plotH}" stroke="#3a3225" />
-
+        <defs><linearGradient id="eleGradOchre" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0a42f" stop-opacity="0.45"/><stop offset="100%" stop-color="#e0a42f" stop-opacity="0.03"/></linearGradient></defs>
+        <line x1="${pad.left}" y1="${pad.top}" x2="${w - pad.right}" y2="${pad.top}" stroke="#272219" stroke-dasharray="3 3"/>
+        <line x1="${pad.left}" y1="${pad.top + plotH / 2}" x2="${w - pad.right}" y2="${pad.top + plotH / 2}" stroke="#272219" stroke-dasharray="3 3"/>
+        <line x1="${pad.left}" y1="${pad.top + plotH}" x2="${w - pad.right}" y2="${pad.top + plotH}" stroke="#3a3225"/>
         <text x="${pad.left - 4}" y="${pad.top + 4}" text-anchor="end" font-size="9" fill="#a89d8b">${maxEle}m</text>
-        <text x="${pad.left - 4}" y="${pad.top + plotH / 2 + 3}" text-anchor="end" font-size="9" fill="#a89d8b">${midEle}m</text>
+        <text x="${pad.left - 4}" y="${pad.top + plotH / 2 + 3}" text-anchor="end" font-size="9" fill="#a89d8b">${Math.round((minEle + maxEle) / 2)}m</text>
         <text x="${pad.left - 4}" y="${pad.top + plotH}" text-anchor="end" font-size="9" fill="#a89d8b">${minEle}m</text>
-
         <text x="${pad.left}" y="${h - 4}" text-anchor="start" font-size="9" fill="#a89d8b">0 km</text>
         <text x="${w - pad.right}" y="${h - 4}" text-anchor="end" font-size="9" fill="#a89d8b">${maxDist.toFixed(1)} km</text>
-
-        <path d="${areaPath}" fill="url(#eleGradOchre)" />
-        <polyline fill="none" stroke="#e0a42f" stroke-width="2" stroke-linejoin="round" points="${linePts}" />
-
-        <line id="svg-cursor-line" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#f4efe6" stroke-width="1" stroke-dasharray="2 2" opacity="0" />
-        <circle id="svg-cursor-dot" cx="0" cy="0" r="4" fill="#e0a42f" stroke="#080807" stroke-width="1.5" opacity="0" />
-      </svg>
-    `;
+        <path d="${areaPath}" fill="url(#eleGradOchre)"/>
+        <polyline fill="none" stroke="#e0a42f" stroke-width="2" stroke-linejoin="round" points="${linePts}"/>
+        <line id="svg-cursor-line" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#f4efe6" stroke-width="1" stroke-dasharray="2 2" opacity="0"/>
+        <circle id="svg-cursor-dot" cx="0" cy="0" r="4" fill="#e0a42f" stroke="#080807" stroke-width="1.5" opacity="0"/>
+      </svg>`;
 
     const svg = els.elevationChart.querySelector("svg");
     const cLine = svg.querySelector("#svg-cursor-line");
     const cDot = svg.querySelector("#svg-cursor-dot");
-
     const handleMove = (clientX) => {
       const rect = svg.getBoundingClientRect();
-      const relX = ((clientX - rect.left) / rect.width) * w;
-      const clampedX = Math.max(pad.left, Math.min(w - pad.right, relX));
+      const clampedX = Math.max(pad.left, Math.min(w - pad.right, ((clientX - rect.left) / rect.width) * w));
       const targetDist = ((clampedX - pad.left) / plotW) * maxDist;
-
-      let best = prof[0];
-      let bestDiff = Infinity;
-      for (const p of prof) {
-        const d = Math.abs(p.dist_km - targetDist);
-        if (d < bestDiff) {
-          bestDiff = d;
-          best = p;
-        }
-      }
-
-      const cx = xOf(best.dist_km);
-      const cy = yOf(best.ele_m);
-      cLine.setAttribute("x1", cx.toFixed(1));
-      cLine.setAttribute("x2", cx.toFixed(1));
-      cLine.setAttribute("opacity", "1");
-      cDot.setAttribute("cx", cx.toFixed(1));
-      cDot.setAttribute("cy", cy.toFixed(1));
-      cDot.setAttribute("opacity", "1");
-
+      let best = prof[0], bestDiff = Infinity;
+      for (const p of prof) { const d = Math.abs(p.dist_km - targetDist); if (d < bestDiff) { bestDiff = d; best = p; } }
+      cLine.setAttribute("x1", xOf(best.dist_km).toFixed(1)); cLine.setAttribute("x2", xOf(best.dist_km).toFixed(1)); cLine.setAttribute("opacity", "1");
+      cDot.setAttribute("cx", xOf(best.dist_km).toFixed(1)); cDot.setAttribute("cy", yOf(best.ele_m).toFixed(1)); cDot.setAttribute("opacity", "1");
       els.profileReadout.textContent = `${best.dist_km.toFixed(1)} km · ${best.ele_m} m`;
       showHoverPointOnMap(best);
     };
-
     const handleLeave = () => {
-      cLine.setAttribute("opacity", "0");
-      cDot.setAttribute("opacity", "0");
+      cLine.setAttribute("opacity", "0"); cDot.setAttribute("opacity", "0");
       els.profileReadout.textContent = "Tocca il grafico";
       hideHoverPointOnMap();
     };
-
     svg.addEventListener("mousemove", (ev) => handleMove(ev.clientX));
     svg.addEventListener("mouseleave", handleLeave);
-    svg.addEventListener("touchstart", (ev) => {
-      if (ev.touches[0]) handleMove(ev.touches[0].clientX);
-    }, { passive: true });
-    svg.addEventListener("touchmove", (ev) => {
-      if (ev.touches[0]) handleMove(ev.touches[0].clientX);
-    }, { passive: true });
+    svg.addEventListener("touchstart", (ev) => { if (ev.touches[0]) handleMove(ev.touches[0].clientX); }, { passive: true });
+    svg.addEventListener("touchmove", (ev) => { if (ev.touches[0]) handleMove(ev.touches[0].clientX); }, { passive: true });
     svg.addEventListener("touchend", handleLeave);
   }
 
@@ -3952,22 +4266,29 @@ html, body {
       .filter(Boolean)
       .map((cat) => `<span class="badge badge-cat">${esc(cat.label)}</span>`)
       .join("");
+    const extraBadgesHtml = (hike.extra_tags || [])
+      .map((id) => state.extraCatMap.get(id))
+      .filter(Boolean)
+      .map((cat) => `<span class="badge badge-type">${esc(cat.label)}</span>`)
+      .join("");
 
     els.detailBadges.innerHTML = `
       <span class="badge badge-${esc(hike.difficolta_code)}">${esc(diffLabel(hike.difficolta_code))}</span>
       <span class="badge badge-type">${esc(hike.tipo_itinerario)}</span>
       ${catBadgesHtml}
+      ${extraBadgesHtml}
     `;
     els.detailTitle.textContent = hike.titolo;
     els.detailZona.textContent = hike.zona || "Lombardia";
-    if (els.detailSunPill) els.detailSunPill.textContent = "Giorno & ora";
 
-    syncSunInputsUi();
+    els.sunDateDetail.value = state.sunDateStr;
+    els.sunTimeDetail.value = minsToTimeStr(state.sunMinutes);
+    updateHikeSunEstimate(hike);
 
     const dislTxt = hike.ascent_m != null ? `+${hike.ascent_m} m` : (hike.dislivello_salita_txt || "—");
     const quotaMaxTxt = hike.ele_max_m != null ? `${hike.ele_max_m} m` : "—";
     const durataTxt = hike.durata ? hike.durata.split(" se ")[0] : "—";
-    const periodoTxt = hike.periodo_consigliato ? hike.periodo_consigliato.split(".")[0] : "Vedi scheda";
+    const driveTxt = hike.drive_min_macherio != null ? `~${formatDriveStop(hike.drive_min_macherio)}` : "—";
     const partenzaShort = hike.partenza ? hike.partenza.replace(/\s*\([^)]*\)\s*$/, "") : "—";
 
     els.detailStats.innerHTML = `
@@ -3975,16 +4296,13 @@ html, body {
       <div class="stat-box"><span class="stat-label">Distanza</span><span class="stat-val">${esc(hike.distance_km)} km</span></div>
       <div class="stat-box"><span class="stat-label">Durata</span><span class="stat-val">${esc(durataTxt)}</span></div>
       <div class="stat-box"><span class="stat-label">Quota max</span><span class="stat-val">${esc(quotaMaxTxt)}</span></div>
+      <div class="stat-box"><span class="stat-label">Auto (Macherio)</span><span class="stat-val">${esc(driveTxt)}</span></div>
       <div class="stat-box"><span class="stat-label">Partenza</span><span class="stat-val">${esc(partenzaShort)}</span></div>
-      <div class="stat-box"><span class="stat-label">Periodo</span><span class="stat-val">${esc(periodoTxt)}</span></div>
     `;
 
     renderElevationProfile(hike);
 
-    const diffNote = hike.difficolta_raw
-      ? `<div class="info-note"><strong>Difficoltà:</strong> ${esc(hike.difficolta_raw)}</div>`
-      : "";
-
+    const diffNote = hike.difficolta_raw ? `<div class="info-note"><strong>Difficoltà:</strong> ${esc(hike.difficolta_raw)}</div>` : "";
     els.tabDescrizione.innerHTML = `
       ${diffNote}
       <h4 class="section-heading">Introduzione</h4>
@@ -4000,18 +4318,12 @@ html, body {
       hike.dislivello_salita_txt && `<li><strong>Dislivello:</strong> ${esc(hike.dislivello_salita_txt)}</li>`,
       hike.cartografia && `<li><strong>Cartografia:</strong> ${esc(hike.cartografia)}</li>`,
       hike.data_revisione && `<li><strong>Revisione scheda:</strong> ${esc(hike.data_revisione)}</li>`,
-    ]
-      .filter(Boolean)
-      .join("");
+    ].filter(Boolean).join("");
 
     const attribHtml =
       hike.licenza || hike.fonte_url
-        ? `<div class="info-note"><strong>Fonte e licenza:</strong> ${esc(
-            hike.licenza || "OpenStreetMap (ODbL)"
-          )}${
-            hike.fonte_url
-              ? ` · <a href="${esc(hike.fonte_url)}" target="_blank" rel="noopener">OpenStreetMap ↗</a>`
-              : ""
+        ? `<div class="info-note"><strong>Fonte e licenza:</strong> ${esc(hike.licenza || "OpenStreetMap (ODbL)")}${
+            hike.fonte_url ? ` · <a href="${esc(hike.fonte_url)}" target="_blank" rel="noopener">OpenStreetMap ↗</a>` : ""
           }</div>`
         : "";
 
@@ -4027,37 +4339,21 @@ html, body {
     if (wps.length === 0) {
       els.tabWaypoints.innerHTML = `<p>Nessun waypoint disponibile.</p>`;
     } else {
-      els.tabWaypoints.innerHTML = `
-        <ul class="wp-list">
-          ${wps
-            .map(
-              (wp, idx) => `
-            <li class="wp-item" data-wp-idx="${idx}">
-              <span class="wp-name">${esc(wp.name)}</span>
-              <span class="wp-ele">${wp.ele != null ? `${wp.ele} m` : ""}</span>
-            </li>`
-            )
-            .join("")}
-        </ul>
-      `;
+      els.tabWaypoints.innerHTML = `<ul class="wp-list">${wps
+        .map((wp, idx) => `<li class="wp-item" data-wp-idx="${idx}"><span class="wp-name">${esc(wp.name)}</span><span class="wp-ele">${wp.ele != null ? `${wp.ele} m` : ""}</span></li>`)
+        .join("")}</ul>`;
       els.tabWaypoints.querySelectorAll(".wp-item").forEach((li) => {
         li.addEventListener("click", () => {
           const wp = wps[Number(li.dataset.wpIdx)];
           if (wp && state.map) {
             if (window.innerWidth <= 768) setDrawerOpen(false);
-            state.map.flyTo({
-              center: [wp.lon, wp.lat],
-              zoom: 15.2,
-              pitch: state.is3D ? 62 : 0,
-              duration: 900,
-            });
+            state.map.flyTo({ center: [wp.lon, wp.lat], zoom: 15.2, pitch: state.is3D ? 62 : 0, duration: 900 });
           }
         });
       });
     }
 
     els.openStartMapsBtn.href = mapsDirFromMacherio(hike.start_coords[1], hike.start_coords[0]);
-
     if (IS_LOCAL_PDF_SERVER && hike.source_pdf && !window.__EMBEDDED_BUNDLE_GZ_B64__ && !window.__SPLIT_BIN_MODE__) {
       els.openPdfBtn.href = hike.source_pdf;
       els.openPdfBtn.classList.remove("hidden");
@@ -4066,12 +4362,11 @@ html, body {
     }
 
     switchDetailTab("descrizione");
+    prepareTrackAnimation(hike);
   }
 
   function switchDetailTab(tabName) {
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tabName);
-    });
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
     els.tabDescrizione.classList.toggle("active", tabName === "descrizione");
     els.tabArrivare.classList.toggle("active", tabName === "arrivare");
     els.tabWaypoints.classList.toggle("active", tabName === "waypoints");
@@ -4080,7 +4375,6 @@ html, body {
   async function selectHike(id) {
     const summary = state.hikes.find((h) => h.id === id);
     if (!summary) return;
-
     state.selectedId = id;
     if (state.hoverPopup) state.hoverPopup.remove();
 
@@ -4108,26 +4402,12 @@ html, body {
         detail = await resp.json();
         state.detailsCache.set(id, detail);
       }
-
       if (state.selectedId !== id) return;
 
       state.selectedDetail = detail;
       renderDetailView(detail);
       syncMapData();
       flyToHike(detail);
-
-      // If sun mode is already open, re-load DEM grid and update shadows for this hike
-      if (state.sunMode) {
-        els.sunDockTitle.textContent = detail.titolo;
-        updateSunRangeForDate();
-        try {
-          await ensureDemGridForBounds(detail.bounds);
-          computeHourlySunProfile(detail, state.demGrid, state.sunDateStr, state.sunRange);
-          applySunFrameNow();
-        } catch (e) {
-          // ignore offline error
-        }
-      }
     } catch (err) {
       if (state.selectedId === id) {
         els.tabDescrizione.innerHTML = `<p>Errore nel caricamento della scheda: ${esc(err.message)}</p>`;
@@ -4139,21 +4419,16 @@ html, body {
     state.selectedId = null;
     state.selectedDetail = null;
     hideHoverPointOnMap();
+    hideTrackDock();
     els.detailView.classList.add("hidden");
     els.listView.classList.remove("hidden");
     updateSelectedCardHighlight();
     syncMapData();
-    if (state.sunMode) {
-      els.sunDockTitle.textContent = "Sole & Ombre 3D";
-      const sunSrc = state.map && state.map.getSource("selected-track-sun-source");
-      if (sunSrc) sunSrc.setData({ type: "FeatureCollection", features: [] });
-      applySunFrameNow();
-    }
     fitAllHikes(true);
   }
 
   /* =========================================================
-     DRAWER, MAP MODE POPOVER & LAYER CONTROLS
+     DRAWER, WELCOME MODAL, MAP POPOVER & LAYERS
      ========================================================= */
   function setDrawerOpen(open) {
     state.drawerOpen = open;
@@ -4171,28 +4446,24 @@ html, body {
     els.mapModeToggle.setAttribute("aria-expanded", String(open));
   }
 
+  function setWelcomeOpen(open) {
+    if (els.welcomeModal) els.welcomeModal.classList.toggle("hidden", !open);
+  }
+
   function setBasemap(mode) {
     state.basemap = mode;
-    document.querySelectorAll(".seg-btn[data-basemap]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.basemap === mode);
-    });
+    document.querySelectorAll(".seg-btn[data-basemap]").forEach((btn) => btn.classList.toggle("active", btn.dataset.basemap === mode));
     if (!state.map) return;
-    const layers = {
-      topo: "layer-topo",
-      satellite: "layer-satellite",
-      winter: "layer-winter",
-      osm: "layer-osm",
-    };
+    const layers = { topo: "layer-topo", satellite: "layer-satellite", winter: "layer-winter", osm: "layer-osm" };
     Object.entries(layers).forEach(([key, layerId]) => {
-      if (state.map.getLayer(layerId)) {
-        state.map.setLayoutProperty(layerId, "visibility", key === mode ? "visible" : "none");
-      }
+      if (state.map.getLayer(layerId)) state.map.setLayoutProperty(layerId, "visibility", key === mode ? "visible" : "none");
     });
     if (state.map.getLayer("layer-snow-pistes")) {
       state.map.setLayoutProperty("layer-snow-pistes", "visibility", mode === "winter" ? "visible" : "none");
     }
-    if (!state.sunMode) {
-      updateHillshadeForSun(null);
+    if (state.map.getLayer("layer-hillshade")) {
+      state.map.setPaintProperty("layer-hillshade", "hillshade-exaggeration", mode === "winter" ? 0.55 : 0.35);
+      state.map.setPaintProperty("layer-hillshade", "hillshade-shadow-color", mode === "winter" ? "#475569" : "#0b0a08");
     }
   }
 
@@ -4209,54 +4480,39 @@ html, body {
      EVENT WIRING
      ========================================================= */
   function wireEvents() {
-    // Sync initial drawer state
     setDrawerOpen(state.drawerOpen);
+
+    // Welcome modal
+    els.welcomeCloseBtn.addEventListener("click", () => setWelcomeOpen(false));
+    els.welcomeXBtn.addEventListener("click", () => setWelcomeOpen(false));
+    els.welcomeModal.addEventListener("click", (ev) => { if (ev.target === els.welcomeModal) setWelcomeOpen(false); });
+    els.openWelcomeBtn.addEventListener("click", () => setWelcomeOpen(true));
 
     els.drawerToggleBtn.addEventListener("click", () => setDrawerOpen(!state.drawerOpen));
     els.closeDrawerBtn.addEventListener("click", () => setDrawerOpen(false));
-    if (els.drawerBackdrop) {
-      els.drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
-    }
+    if (els.drawerBackdrop) els.drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
 
-    // Top mountain triangle map mode toggle
-    els.mapModeToggle.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      setMapModeOpen(!state.mapModeOpen);
-    });
+    els.mapModeToggle.addEventListener("click", (ev) => { ev.stopPropagation(); setMapModeOpen(!state.mapModeOpen); });
     els.mapModePanel.addEventListener("click", (ev) => ev.stopPropagation());
-    document.addEventListener("click", () => {
-      if (state.mapModeOpen) setMapModeOpen(false);
-    });
+    document.addEventListener("click", () => { if (state.mapModeOpen) setMapModeOpen(false); });
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {
-        if (state.mapModeOpen) setMapModeOpen(false);
+        if (!els.welcomeModal.classList.contains("hidden")) setWelcomeOpen(false);
+        else if (state.mapModeOpen) setMapModeOpen(false);
         else if (window.innerWidth <= 899 && state.drawerOpen) setDrawerOpen(false);
       }
     });
 
-    // Infinite scroll for hike list
+    // Infinite scroll
     els.hikeList.addEventListener("scroll", () => {
-      if (
-        els.hikeList.scrollTop + els.hikeList.clientHeight >= els.hikeList.scrollHeight - 240 &&
-        state.renderedCount < state.filteredHikes.length
-      ) {
+      if (els.hikeList.scrollTop + els.hikeList.clientHeight >= els.hikeList.scrollHeight - 240 && state.renderedCount < state.filteredHikes.length) {
         renderHikeList(false);
       }
     });
 
-    // Search
-    els.searchInput.addEventListener("input", (ev) => {
-      state.search = ev.target.value;
-      applyFilters();
-    });
+    els.searchInput.addEventListener("input", (ev) => { state.search = ev.target.value; applyFilters(); });
 
-    // 6 category filters
-    els.clearCatsBtn.addEventListener("click", () => {
-      state.selectedCats.clear();
-      renderCategoryFilters();
-      applyFilters();
-    });
-
+    // Primary 6 categories
     els.categoryFilters.addEventListener("click", (ev) => {
       const chip = ev.target.closest(".cat-chip[data-cat-id]");
       if (!chip) return;
@@ -4267,29 +4523,146 @@ html, body {
       applyFilters();
     });
 
-    // Detail controls
+    // Secondary tendina toggles
+    els.toggleExtraCatsBtn.addEventListener("click", () => {
+      state.extraPanelOpen = !state.extraPanelOpen;
+      els.extraCatsPanel.classList.toggle("hidden", !state.extraPanelOpen);
+      els.toggleExtraCatsBtn.setAttribute("aria-expanded", String(state.extraPanelOpen));
+    });
+
+    els.toggleRangesBtn.addEventListener("click", () => {
+      state.rangesPanelOpen = !state.rangesPanelOpen;
+      els.rangesPanel.classList.toggle("hidden", !state.rangesPanelOpen);
+      els.toggleRangesBtn.setAttribute("aria-expanded", String(state.rangesPanelOpen));
+    });
+
+    // Secondary 6 filters
+    els.extraCategoryFilters.addEventListener("click", (ev) => {
+      const chip = ev.target.closest(".extra-cat-chip[data-extra-id]");
+      if (!chip) return;
+      const cid = chip.dataset.extraId;
+      if (state.selectedExtraCats.has(cid)) state.selectedExtraCats.delete(cid);
+      else state.selectedExtraCats.add(cid);
+      renderCategoryFilters();
+      applyFilters();
+    });
+
+    // Non-linear sliders
+    els.driveSlider.addEventListener("input", (ev) => {
+      state.driveMaxIdx = Number(ev.target.value);
+      syncRangeSlidersUi();
+      applyFilters();
+    });
+
+    els.ascentMin.addEventListener("input", (ev) => {
+      const v = Number(ev.target.value);
+      state.ascentMinIdx = Math.min(v, state.ascentMaxIdx);
+      syncRangeSlidersUi();
+      applyFilters();
+    });
+
+    els.ascentMax.addEventListener("input", (ev) => {
+      const v = Number(ev.target.value);
+      state.ascentMaxIdx = Math.max(v, state.ascentMinIdx);
+      syncRangeSlidersUi();
+      applyFilters();
+    });
+
+    els.distMin.addEventListener("input", (ev) => {
+      const v = Number(ev.target.value);
+      state.distMinIdx = Math.min(v, state.distMaxIdx);
+      syncRangeSlidersUi();
+      applyFilters();
+    });
+
+    els.distMax.addEventListener("input", (ev) => {
+      const v = Number(ev.target.value);
+      state.distMaxIdx = Math.max(v, state.distMinIdx);
+      syncRangeSlidersUi();
+      applyFilters();
+    });
+
+    // Reset all filters
+    els.clearCatsBtn.addEventListener("click", () => {
+      state.selectedCats.clear();
+      state.selectedExtraCats.clear();
+      state.driveMaxIdx = DRIVE_STOPS.length - 1;
+      state.ascentMinIdx = 0;
+      state.ascentMaxIdx = ASCENT_STOPS.length - 1;
+      state.distMinIdx = 0;
+      state.distMaxIdx = DIST_STOPS.length - 1;
+      renderCategoryFilters();
+      syncRangeSlidersUi();
+      applyFilters();
+    });
+
+    // Detail view
     els.backBtn.addEventListener("click", closeDetail);
     els.refocusBtn.addEventListener("click", () => {
       if (state.selectedDetail) {
-        if (window.innerWidth <= 899) setDrawerOpen(false);
+        if (window.innerWidth <= 768) setDrawerOpen(false);
         flyToHike(state.selectedDetail);
       }
     });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchDetailTab(btn.dataset.tab));
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchDetailTab(btn.dataset.tab)));
+
+    els.sunDateDetail.value = state.sunDateStr;
+    els.sunTimeDetail.value = minsToTimeStr(state.sunMinutes);
+    els.sunDateDetail.addEventListener("change", (ev) => {
+      if (ev.target.value) state.sunDateStr = ev.target.value;
+      if (state.selectedDetail) updateHikeSunEstimate(state.selectedDetail);
+    });
+    els.sunTimeDetail.addEventListener("change", (ev) => {
+      state.sunMinutes = timeStrToMins(ev.target.value);
+      if (state.selectedDetail) updateHikeSunEstimate(state.selectedDetail);
     });
 
-    // Map mode panel controls
-    document.querySelectorAll(".seg-btn[data-basemap]").forEach((btn) => {
-      btn.addEventListener("click", () => setBasemap(btn.dataset.basemap));
+    els.exportGpxBtn.addEventListener("click", () => {
+      if (state.selectedDetail) exportHikeGpx(state.selectedDetail);
     });
+
+    // Track animation dock
+    els.trackPlayBtn.addEventListener("click", () => {
+      if (state.trackPlaying) stopTrackAnimation();
+      else {
+        if (window.innerWidth <= 768) setDrawerOpen(false);
+        startTrackAnimation();
+      }
+    });
+
+    els.trackSpeedBtn.addEventListener("click", () => {
+      state.trackSpeed = state.trackSpeed === 1 ? 2 : state.trackSpeed === 2 ? 4 : 1;
+      els.trackSpeedBtn.textContent = `${state.trackSpeed}×`;
+    });
+
+    els.trackFollowBtn.addEventListener("click", () => {
+      state.trackFollow = !state.trackFollow;
+      els.trackFollowBtn.classList.toggle("active", state.trackFollow);
+    });
+
+    els.trackSlider.addEventListener("input", (ev) => {
+      if (state.trackPlaying) stopTrackAnimation();
+      state.trackProgress = Number(ev.target.value) / 1000;
+      updateTrackAnimVisuals(state.trackProgress, true);
+    });
+
+    // Map controls
+    document.querySelectorAll(".seg-btn[data-basemap]").forEach((btn) => btn.addEventListener("click", () => setBasemap(btn.dataset.basemap)));
 
     els.toggleTrails.addEventListener("click", () => {
       state.showTrails = !state.showTrails;
       els.toggleTrails.classList.toggle("active", state.showTrails);
       if (state.map && state.map.getLayer("layer-trails")) {
         state.map.setLayoutProperty("layer-trails", "visibility", state.showTrails ? "visible" : "none");
+      }
+    });
+
+    els.toggleRifugi.addEventListener("click", () => {
+      state.showRifugi = !state.showRifugi;
+      els.toggleRifugi.classList.toggle("active", state.showRifugi);
+      if (state.map && state.map.getLayer("rifugi-layer")) {
+        state.map.setLayoutProperty("rifugi-layer", "visibility", state.showRifugi ? "visible" : "none");
       }
     });
 
@@ -4305,13 +4678,7 @@ html, body {
       state.is3D = !state.is3D;
       els.toggle3D.classList.toggle("active", state.is3D);
       els.toggle3D.textContent = state.is3D ? "3D" : "2D";
-      if (state.map) {
-        state.map.easeTo({
-          pitch: state.is3D ? 55 : 0,
-          bearing: state.is3D ? -15 : 0,
-          duration: 650,
-        });
-      }
+      if (state.map) state.map.easeTo({ pitch: state.is3D ? 55 : 0, bearing: state.is3D ? -15 : 0, duration: 650 });
     });
 
     els.fitAllBtn.addEventListener("click", () => {
@@ -4320,81 +4687,16 @@ html, body {
       else fitAllHikes(true);
     });
 
-    // Sun & Shadow controls (detail card + floating dock synced)
-    const onDateChange = async (newDate) => {
-      if (!newDate) return;
-      state.sunDateStr = newDate;
-      updateSunRangeForDate();
-      syncSunInputsUi();
-      if (state.sunMode && state.demGrid) {
-        computeHourlySunProfile(state.selectedDetail, state.demGrid, state.sunDateStr, state.sunRange);
-        applySunFrameNow();
-      }
-    };
-
-    els.sunDateDetail.addEventListener("change", (ev) => onDateChange(ev.target.value));
-    els.sunDateDock.addEventListener("change", (ev) => onDateChange(ev.target.value));
-
-    els.sunTimeDetail.addEventListener("change", (ev) => {
-      state.sunMinutes = timeStrToMins(ev.target.value);
-      state.sunSimFloatMins = state.sunMinutes;
-      syncSunInputsUi();
-      if (state.sunMode) applySunFrameNow();
-    });
-
-    els.launchSunAnimBtn.addEventListener("click", () => {
-      state.sunDateStr = els.sunDateDetail.value || getTodayIso();
-      state.sunMinutes = timeStrToMins(els.sunTimeDetail.value || "10:30");
-      state.sunSimFloatMins = state.sunMinutes;
-      enterSunMode({ autoPlay: true, closeDrawerOnEnter: true });
-    });
-
-    els.sunDockOpenBtn.addEventListener("click", () => {
-      enterSunMode({ autoPlay: true, closeDrawerOnEnter: window.innerWidth <= 899 });
-    });
-
-    els.sunDockCloseBtn.addEventListener("click", exitSunMode);
-
-    els.sunPlayBtn.addEventListener("click", () => {
-      if (state.sunPlaying) stopSunAnimation();
-      else startSunAnimation();
-    });
-
-    els.sunSpeedBtn.addEventListener("click", () => {
-      state.sunSpeed = state.sunSpeed === 1 ? 2 : 1;
-      els.sunSpeedBtn.textContent = `${state.sunSpeed}×`;
-    });
-
-    els.sunTimeSlider.addEventListener("input", (ev) => {
-      if (state.sunPlaying) stopSunAnimation();
-      state.sunMinutes = Number(ev.target.value);
-      state.sunSimFloatMins = state.sunMinutes;
-      applySunFrameNow();
-    });
-
-    els.sunHourlyBar.addEventListener("click", (ev) => {
-      const seg = ev.target.closest(".sun-hour-seg[data-slot-idx]");
-      if (!seg) return;
-      const slot = state.sunHourlyProfile[Number(seg.dataset.slotIdx)];
-      if (!slot) return;
-      if (state.sunPlaying) stopSunAnimation();
-      state.sunMinutes = slot.mins;
-      state.sunSimFloatMins = slot.mins;
-      applySunFrameNow();
-    });
-
     window.addEventListener("resize", () => {
-      if (els.drawerBackdrop) {
-        els.drawerBackdrop.classList.toggle("hidden", !state.drawerOpen || window.innerWidth > 899);
-      }
+      if (els.drawerBackdrop) els.drawerBackdrop.classList.toggle("hidden", !state.drawerOpen || window.innerWidth > 899);
       if (state.map) state.map.resize();
     });
 
-    syncSunInputsUi();
+    syncRangeSlidersUi();
   }
 
   /* =========================================================
-     DUAL DATA LOADER (Embedded Single-File OR Static Fetch)
+     DATA LOADER (Split-Bin / Embedded Single-File / Local Fetch)
      ========================================================= */
   async function loadEmbeddedBundle() {
     const b64 = window.__EMBEDDED_BUNDLE_GZ_B64__;
@@ -4403,16 +4705,14 @@ html, body {
     const bytes = new Uint8Array(binStr.length);
     for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
     const stream = new Response(bytes).body.pipeThrough(new DecompressionStream("gzip"));
-    const text = await new Response(stream).text();
-    return JSON.parse(text);
+    return JSON.parse(await new Response(stream).text());
   }
 
   async function fetchGzipJson(url) {
     const resp = await fetch(url);
     if (!resp.ok) throw new Error(`HTTP ${resp.status} (${url})`);
     const stream = resp.body.pipeThrough(new DecompressionStream("gzip"));
-    const text = await new Response(stream).text();
-    return JSON.parse(text);
+    return JSON.parse(await new Response(stream).text());
   }
 
   async function boot() {
@@ -4423,12 +4723,9 @@ html, body {
       let data = null;
       if (window.__SPLIT_BIN_MODE__) {
         data = await fetchGzipJson("data_index.bin");
-        // Pre-fetch all details in background so opening any hike is instant
         state.detailsBundlePromise = fetchGzipJson("data_details.bin")
           .then((map) => {
-            for (const [id, det] of Object.entries(map)) {
-              state.detailsCache.set(id, det);
-            }
+            for (const [id, det] of Object.entries(map)) state.detailsCache.set(id, det);
             return map;
           })
           .catch(() => null);
@@ -4437,9 +4734,7 @@ html, body {
         if (embedded && embedded.index) {
           data = embedded.index;
           if (embedded.details) {
-            for (const [id, det] of Object.entries(embedded.details)) {
-              state.detailsCache.set(id, det);
-            }
+            for (const [id, det] of Object.entries(embedded.details)) state.detailsCache.set(id, det);
           }
         } else {
           const resp = await fetch("data/escursioni_index.json");
@@ -4451,10 +4746,14 @@ html, body {
       state.meta = data.meta;
       state.categories = (data.meta && data.meta.categories) || [];
       state.catMap = new Map(state.categories.map((c) => [c.id, c]));
+      state.extraCategories = (data.meta && data.meta.extra_categories) || [];
+      state.extraCatMap = new Map(state.extraCategories.map((c) => [c.id, c]));
+      state.rifugi = (data.meta && data.meta.rifugi) || [];
       state.hikes = data.escursioni || [];
       state.filteredHikes = [...state.hikes];
 
       renderCategoryFilters();
+      syncRangeSlidersUi();
       renderHikeList(true);
       if (state.map && state.map.loaded()) {
         syncMapData();
